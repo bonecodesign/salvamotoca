@@ -24,3 +24,11 @@ A rotina executou exportação lógica, restauração descartável em PostgreSQL
 ## Observação de runtime
 
 O GitHub exibiu o aviso informativo de compatibilidade: `actions/upload-artifact@v5` foi forçado pelo runner a executar em Node.js 24. O job concluiu com sucesso; não é falha de backup/restauração. A ação está na versão v5, conforme atualização anterior.
+
+## Custódia independente e diferença de escopo — 29/11/2026 BRT
+
+Upload autorizado e concluído no Dropbox privado em 30/11/2026 02:01:10 UTC. O arquivo ZIP recuperado do GitHub possui 107638 bytes e SHA-256 igual à referência registrada acima; CRC ZIP sem erro. O TAR interno contém apenas SQL cifrado e dois manifestos. O content hash informado pelo Dropbox para a cópia salva coincide com o hash calculado sobre os bytes do ZIP original (algoritmo Dropbox de blocos de 4 MiB). Isso comprova a igualdade do conteúdo armazenado, não uma nova restauração após descriptografia. Nenhuma URL temporária, credencial ou identidade privada foi registrada.
+
+Consulta agregada somente leitura em 30/11/2026 02:02:24 UTC: 3 usuários Auth, 3 identidades, 0 sessões, 0 objetos Storage, 1 bucket privado, 3 policies Storage, 0 solicitações e 0 orçamentos. Os três usuários foram criados após o início da execução #11; os três têm e-mail confirmado e nenhum possui last_sign_in_at preenchido. A natureza e autorização desses usuários não foram inferidas apenas das contagens. Não foram lidos e-mails, hashes de senha ou tokens, nem excluídos usuários. Uma primeira consulta falhou por referência incorreta a tabela de pagamentos; a consulta corrigida acima foi bem-sucedida e não inclui contagem de pagamentos.
+
+**Resultado:** guarda durável da cópia lógica #11 comprovada; escopo Auth atual mudou materialmente e não está coberto pelo backup #11. Antes de nova escrita hospedada, reconciliar a origem autorizada dos três usuários e comprovar recuperação adequada ao escopo Auth/Storage atual. G2 autenticado permanece pendente. RELEASE=NO_GO. Não repetir o restore lógico histórico sem necessidade.
