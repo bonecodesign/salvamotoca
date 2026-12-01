@@ -33,13 +33,54 @@ async function call(path,{method='GET',jwt,key=e.PUBLISHABLE_KEY,body,contentTyp
 }
 async function ok(label,op){step=label;const r=await op();assert.ok(r.ok,label+' HTTP '+r.status);pass(label);return r}
 async function deny(label,op){step=label;const r=await op();assert.ok(r.status>=400&&r.status<500,label+' HTTP '+r.status);pass(label);return r}
-async function actor(label){
+async function createActor(label){
  const email='f1-'+uuid()+'@example.invalid',password=randomBytes(24).toString('hex');
  const admin=await ok('local auth admin '+label,()=>call('/auth/v1/admin/users',{method:'POST',jwt:e.SERVICE_ROLE_KEY,key:e.SERVICE_ROLE_KEY,contentType:'application/json',body:JSON.stringify({email,password,email_confirm:true})}));
  const u=await admin.json();
- const login=await ok('real local JWT '+label,()=>call('/auth/v1/token?grant_type=password',{method:'POST',contentType:'application/json',body:JSON.stringify({email,password})}));
- const a=await login.json();assert.equal(a.user.id,u.id);assert.ok(a.access_token);
- return {id:u.id,jwt:a.access_token};
+ assert.match(u.id,/^[0-9a-f-]{36}$/);
+ return {id:u.id,email,password};
+}
+async function loginActor(actor,label){
+ const login=await ok('restored local JWT '+label,()=>call('/auth/v1/token?grant_type=password',{method:'POST',contentType:'application/json',body:JSON.stringify({email:actor.email,password:actor.password})}));
+ const a=await login.json();
+ assert.ok(a.user.id===actor.id&&typeof a.access_token==='string'&&a.access_token.length>0,'restored identity mismatch');
+ return {id:actor.id,jwt:a.access_token};
+}
+// ONLY synthetic native fixture accounts. The dump lives in process memory,
+// never in logs, a GitHub artifact, the repository or a hosted database.
+async function recoverSyntheticAuth(){
+ assert.equal(process.env.GITHUB_ACTIONS,'true');
+ assert.equal(process.env.F1_NATIVE_FIXTURE_ONLY,'yes');
+ assert.equal(fixture.runtime,'native');
+ assert.equal(api.hostname,'127.0.0.1');assert.equal(db.hostname,'127.0.0.1');
+ const accounts=[];
+ for(const label of ['A','B','C'])accounts.push(await createActor(label));
+ assert.equal(new Set(accounts.map(a=>a.id)).size,3);
+ const inventory=()=>sql('select (select count(*) from auth.users), (select count(*) from auth.identities), (select count(*) from auth.sessions), (select count(*) from auth.refresh_tokens), (select count(*) from storage.objects)');
+ assert.equal(inventory(),'3|3|0|0|0');
+ step='synthetic auth data dump';
+ // PG17 native client; host networking is used only to reach the loopback fixture.
+ // Do not inherit ambient credentials or forward the service_role key.
+ const args=['run','--rm','--network','host','-e','PGHOST','-e','PGPORT','-e','PGDATABASE','-e','PGUSER','-e','PGPASSWORD','-e','PGCONNECT_TIMEOUT','-e','PGSSLMODE','postgres:17'];
+ const run=(cmd,input)=>execFileSync('docker',[...args.slice(0,2),'-i',...args.slice(2),...cmd],{env,input,stdio:['pipe','pipe','pipe'],timeout:90000,maxBuffer:8*1024*1024});
+ const dump=run(['pg_dump','--data-only','--no-owner','--no-privileges','--table=auth.users','--table=auth.identities']);
+ try{
+  assert.ok(dump.length>0,'synthetic auth dump empty');
+  pass('synthetic Auth users and identities exported in memory');
+  for(const actor of accounts)await ok('local fixture user removed',()=>call('/auth/v1/admin/users/'+actor.id,{method:'DELETE',jwt:e.SERVICE_ROLE_KEY,key:e.SERVICE_ROLE_KEY}));
+  assert.equal(inventory(),'0|0|0|0|0');
+  pass('native fixture Auth empty before restore');
+  step='restore synthetic auth data into existing native schema';
+  run(['psql','-X','-q','-1','-v','ON_ERROR_STOP=1'],dump);
+  assert.equal(inventory(),'3|3|0|0|0');
+  pass('three Auth users and identities restored');
+  await deny('wrong password after restore rejected',()=>call('/auth/v1/token?grant_type=password',{method:'POST',contentType:'application/json',body:JSON.stringify({email:accounts[0].email,password:randomBytes(24).toString('hex')})}));
+  const actors=[];
+  for(let i=0;i<accounts.length;i++)actors.push(await loginActor(accounts[i],['A','B','C'][i]));
+  assert.equal(new Set(actors.map(a=>a.id)).size,3);
+  pass('original three identities authenticate after restore');
+  return actors;
+ }finally{dump.fill(0)}
 }
 const signBody=JSON.stringify({expiresIn:20});
 function signedPath(v){
@@ -68,7 +109,7 @@ async function main(){
  sql(readFileSync(resolve(root,'supabase/migrations/20261114020317_f1_solicitacao_dados_foto_privada.sql'),'utf8'));
  sql("NOTIFY pgrst, 'reload schema'");
  pass('real F1 migration over disposable fixture');
- const a=await actor('A'),b=await actor('B'),c=await actor('C');
+ const [a,b,c]=await recoverSyntheticAuth();
  assert.equal(new Set([a.id,b.id,c.id]).size,3);
  const pb=uuid(),pc=uuid(),req=uuid(),photo=uuid();
  sql(`INSERT INTO public.providers VALUES ('${pb}','${b.id}'),('${pc}','${c.id}')`);
