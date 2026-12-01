@@ -49,17 +49,27 @@ jobs:
           cleanup() { rm -rf -- "$tmp"; }
           trap cleanup ERR
 
-          source_count="$(docker run --rm --network host -e PGSSLMODE=require postgres:17             psql "$G1_SUPABASE_DB_URL" -X -tA -v ON_ERROR_STOP=1             -c "select count(*) from storage.objects;")"
-          [[ "$source_count" == "0" ]] || {
-            echo "::error::Storage contém objetos; este fallback SQL não cobre bytes de Storage"
-            exit 23
+          # The SQL fallback deliberately excludes managed Auth and Storage.
+          # Never certify a fresh backup of an environment with omitted records.
+          check_managed_scope() {
+            local counts
+            counts="$(docker run --rm --network host -e PGSSLMODE=require postgres:17 \
+              psql "$G1_SUPABASE_DB_URL" -X -tA -v ON_ERROR_STOP=1 \
+              -c "select (select count(*) from auth.users), (select count(*) from auth.identities), (select count(*) from auth.sessions), (select count(*) from auth.refresh_tokens), (select count(*) from auth.mfa_factors), (select count(*) from auth.flow_state), (select count(*) from storage.objects);")" || return 24
+            if [[ "$counts" != "0|0|0|0|0|0|0" ]]; then
+              echo "::error::G1 escopo gerenciado não vazio ou resposta inválida; backup SQL parcial bloqueado" >&2
+              return 23
+            fi
           }
+          check_managed_scope
 
           docker run --rm --network host -e PGSSLMODE=require -v "$tmp:/work" postgres:17             pg_dump --dbname="$G1_SUPABASE_DB_URL" --format=p --no-owner --no-privileges             --schema=public --schema=private --schema=supabase_migrations --file=/work/supabase-testes.sql
 
+          # Detect changes to managed-row counts during export; not an atomic snapshot.
+          check_managed_scope
           [[ -s "$tmp/supabase-testes.sql" ]]
           sha256sum "$tmp/supabase-testes.sql" > "$tmp/manifest.sha256"
-          printf '%s\n'             "project_ref=yivkqyjdeouxnwtwfekc"             "environment=TESTES"             "backup_kind=logical_sql"             "storage_objects=0"             "storage_physical_bytes_included=false"             "auth_managed_schema_included=false"             "included_schemas=public,private,supabase_migrations"             "restore_target=postgresql_17_disposable"             "auth_roles_stubbed=anon,authenticated,service_role"             > "$tmp/manifest.txt"
+          printf '%s\n'             "project_ref=yivkqyjdeouxnwtwfekc"             "environment=TESTES"             "backup_kind=logical_sql"             "auth_managed_rows=0_at_pre_and_postcheck"             "storage_objects=0"             "storage_physical_bytes_included=false"             "auth_managed_schema_included=false"             "included_schemas=public,private,supabase_migrations"             "restore_target=postgresql_17_disposable"             "auth_roles_stubbed=anon,authenticated,service_role"             > "$tmp/manifest.txt"
 
       - name: "Restaurar e validar no PostgreSQL 17 descartável"
         shell: bash
@@ -107,7 +117,7 @@ jobs:
           tar -C "$G1_TMP" -czf "$G1_TMP/SalvaMotoca-G1-$GITHUB_RUN_ID.tar.gz"             supabase-testes.sql.age manifest.sha256 manifest.txt
           echo "bundle=$G1_TMP/SalvaMotoca-G1-$GITHUB_RUN_ID.tar.gz" >> "$GITHUB_OUTPUT"
 
-      - name: "Guardar apenas ciphertext como artefato privado de retenção curta"
+      - name: "Guardar apenas ciphertext como artefato cifrado de retenção curta"
         uses: actions/upload-artifact@v5
         with:
           name: SalvaMotoca-G1-ciphertext-${{ github.run_id }}
@@ -118,7 +128,7 @@ jobs:
       - name: "Registrar limites honestos do fallback"
         shell: bash
         run: |
-          echo "G1_ARTIFACT_PRIVATE_ENCRYPTED=PASS"
+          echo "G1_ARTIFACT_ENCRYPTED=PASS"
           echo "G1_DROPBOX_COPY=NOT_RUN"
           echo "G1_AUTH_STORAGE_MANAGED_RECOVERY=NOT_PROVEN"
           echo "RELEASE=NO_GO"

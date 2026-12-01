@@ -5,6 +5,8 @@ on:
       - ".github/workflows/g1-backup-restore-offline.yml"
       - "docs/G1_GITHUB_ACTIONS_VIABILIDADE.md"
       - ".github/workflows/g1-supabase-backup-manual.yml"
+      - ".github/workflows/g1-supabase-artifact-recovery.yml"
+      - "tests/test_g1_artifact_scope_guard.py"
       - "scripts/g1-actions-backup-real.sh"
       - "scripts/g1-dropbox-oauth-refresh.py"
       - "scripts/g1-backup-native-local.py"
@@ -70,6 +72,7 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_g1_rpc_privilege_audit.py' -v
           python3 -m py_compile scripts/g1-verify-managed-scope.py
           python3 -m unittest discover -s tests -p 'test_g1_managed_scope.py' -v
+          python3 -m unittest discover -s tests -p 'test_g1_artifact_scope_guard.py' -v
           python3 - <<'PY'
           from pathlib import Path
           import re
