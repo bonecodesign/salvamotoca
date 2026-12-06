@@ -124,7 +124,8 @@ export function plan() {
     "4. Criar UM JPEG sintético em namespace A, sem pedido de serviço.",
     "5. A lê; C e anônimo não leem; A assina; C não assina. Conferir bytes sem JWT e expiração.",
     "6. Apagar APENAS o arquivo gerado, via Storage API; confirmar exclusão.",
-    "7. Documentar evidências sem JWT/senha/URL assinada; continuar Android físico manual."
+    "7. Encerrar apenas as sessões desta execução via logout local; confirmar inventário Auth e aguardar expiração de JWTs antes de descartar contas.",
+    "8. Documentar evidências sem JWT/senha/URL assinada; continuar Android físico manual."
   ];
 }
 
@@ -142,8 +143,20 @@ export async function run(env = process.env) {
 export async function exerciseStorage(env,proof,{request,wait}={}){
   validateExecution(env,proof);
   if(typeof request!=="function"||typeof wait!=="function")throw new Error("Transporte e relógio obrigatórios.");
-  const a = await login(env, "A",request);
-  const c = await login(env, "C",request);
+  // Keep each successfully acquired session even if a later login fails.
+  // A transport failure before receiving a token may have created an unknown
+  // session; report it as unverified and never claim that cleanup passed.
+  const sessions=[];
+  let loginPending=false,sessionCleanupFailed=false;
+  try {
+    loginPending=true;
+    const a = await login(env, "A",request);
+    sessions.push(a);
+    loginPending=false;
+    loginPending=true;
+    const c = await login(env, "C",request);
+    sessions.push(c);
+    loginPending=false;
   if (a.id === c.id) throw new Error("Ambas as credenciais autenticaram a mesma identidade.");
   log("Auth A/C, contas distintas", true);
 
@@ -227,7 +240,28 @@ export async function exerciseStorage(env,proof,{request,wait}={}){
     }
   }
   if (cleanupFailed) throw new Error("Homologação reprovada: cleanup pendente.");
-  console.log("RESULTADO: teste HTTP de Auth/Storage A e C aprovado; não testa prestador B, pedido completo ou Android.");
+  } finally {
+    if(loginPending) {
+      sessionCleanupFailed=true;
+      console.error("PENDENTE: uma tentativa de login não retornou sessão verificável; conferir inventário Auth privadamente.");
+    }
+    for(const session of sessions.reverse()) {
+      try {
+        const ended=await request(PROJECT_URL+"/auth/v1/logout?scope=local",{
+          method:"POST",headers:headers(env.F1_PUBLISHABLE_KEY,session.jwt)
+        });
+        assertOk(ended,"Encerramento da sessão temporária");
+        log("Sessão temporária encerrada (scope local)",true);
+      } catch {
+        sessionCleanupFailed=true;
+        console.error("PENDENTE: encerramento da sessão de teste não comprovado; revisar Auth privadamente.");
+      } finally {
+        session.jwt="";
+      }
+    }
+    if(sessionCleanupFailed)throw new Error("Homologação reprovada: limpeza de sessão pendente.");
+  }
+  console.log("RESULTADO: teste HTTP de Auth/Storage A e C aprovado; logout local solicitado com sucesso. JWT já emitido pode valer até expirar; conferir inventário Auth. Não testa prestador B, pedido completo ou Android.");
 }
 
 const invoked = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
