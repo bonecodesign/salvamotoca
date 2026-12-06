@@ -1,0 +1,42 @@
+name: F4 - ensaio único Stripe sandbox temporário
+on:
+  pull_request:
+    types: [opened]
+    branches: [main]
+    paths:
+      - 'scripts/f4-stripe-ephemeral-smoke.cjs'
+      - '.github/workflows/f4-stripe-ephemeral-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-sandbox:
+    if: github.repository == 'bonecodesign/salvamotoca' && github.event.pull_request.head.repo.full_name == 'bonecodesign/salvamotoca' && github.head_ref == 'test/f4-ephemeral-stripe-sandbox'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Provisionar exclusivamente sandbox anônimo de teste
+        shell: bash
+        env:
+          SM_EPHEMERAL_STRIPE: 'yes'
+          STRIPE_NO_AUTO_UPDATE: '1'
+        run: |
+          set -euo pipefail
+          umask 077
+          tmp="$(mktemp -d "$RUNNER_TEMP/sm-stripe.XXXXXXXX")"
+          trap 'rm -rf -- "$tmp"' EXIT
+          export HOME="$tmp"
+          export XDG_CONFIG_HOME="$tmp/config"
+          unset STRIPE_API_KEY STRIPE_SECRET_KEY
+          npm install --prefix "$tmp" --ignore-scripts --no-audit --no-fund --no-package-lock @stripe/cli@1.56.0 > "$tmp/install.log" 2>&1 || { echo 'STRIPE_CLI_INSTALL=FAIL'; exit 1; }
+          export PATH="$tmp/node_modules/.bin:$PATH"
+          stripe sandbox create --help > "$tmp/help.log" 2>&1
+          grep -q -- '--non-interactive' "$tmp/help.log"
+          grep -q -- '--email' "$tmp/help.log"
+          node --check scripts/f4-stripe-ephemeral-smoke.cjs
+          node scripts/f4-stripe-ephemeral-smoke.cjs
