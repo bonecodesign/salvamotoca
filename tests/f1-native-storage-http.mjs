@@ -1,6 +1,6 @@
 // Full HTTP test on disposable Supabase Native only. Never use hosted credentials.
 import assert from 'node:assert/strict';
-import {randomUUID,randomBytes} from 'node:crypto';
+import {randomUUID,randomBytes,createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {resolve} from 'node:path';
@@ -121,7 +121,48 @@ async function main(){
  const upload=(p)=>call(p,{method:'POST',jwt:a.jwt,contentType:'image/jpeg',body:jpg,extra:{'x-upsert':'false','cache-control':'no-store'}});
  const signAs=(actor)=>call(sign,{method:'POST',jwt:actor.jwt,contentType:'application/json',body:signBody});
  const remove=(p)=>call('/storage/v1/object/request-photos',{method:'DELETE',jwt:a.jwt,contentType:'application/json',body:JSON.stringify({prefixes:[p]})});
- await ok('author uploads JPEG',()=>upload(route));
+ // G1 recovery drill on synthetic bytes, before attaching the object to a
+ // request. Never delete metadata with SQL or use hosted endpoints.
+ step='capture synthetic storage configuration';
+ assert.equal(process.env.GITHUB_ACTIONS,'true');
+ assert.equal(sql('select count(*) from storage.objects'),'0');
+ const bucketRoute='/storage/v1/bucket/request-photos';
+ const adminStorage=(p,options={})=>call(p,{...options,key:e.SERVICE_ROLE_KEY,jwt:e.SERVICE_ROLE_KEY});
+ const sourceBucket=await (await ok('capture private bucket configuration',()=>adminStorage(bucketRoute))).json();
+ const config={id:sourceBucket.id,name:sourceBucket.name,public:sourceBucket.public,file_size_limit:sourceBucket.file_size_limit,allowed_mime_types:sourceBucket.allowed_mime_types};
+ assert.equal(config.id,'request-photos');assert.equal(config.name,'request-photos');
+ assert.equal(config.public,false);assert.equal(Number(config.file_size_limit),5242880);
+ assert.deepEqual(config.allowed_mime_types,['image/jpeg']);
+ // Policies live on storage.objects, not in bucket metadata. Verify that
+ // bucket recovery leaves their definitions intact; not a policy restore.
+ const policyQuery="select jsonb_agg(to_jsonb(p) order by policyname)::text from pg_policies p where schemaname='storage' and tablename='objects'";
+ const policySnapshot=sql(policyQuery);
+ assert.ok(policySnapshot.includes('request-photos'));
+ await ok('author uploads original synthetic JPEG',()=>upload(route));
+ const original=await ok('capture original object bytes as author',()=>call(auth,{jwt:a.jwt}));
+ const saved=Buffer.from(await original.arrayBuffer());
+ try{
+  assert.deepEqual(saved,jpg);
+  const hash=createHash('sha256').update(saved).digest('hex');
+  await ok('remove synthetic object via Storage API',()=>remove(key));
+  await deny('source object absent before recovery',()=>call(auth,{jwt:a.jwt}));
+  assert.equal(sql('select count(*) from storage.objects'),'0');
+  await ok('remove empty fixture bucket via Storage API',()=>adminStorage(bucketRoute,{method:'DELETE'}));
+  assert.equal(sql("select count(*) from storage.buckets where id='request-photos'"),'0');
+  await ok('restore bucket configuration through Storage API',()=>adminStorage('/storage/v1/bucket',{method:'POST',contentType:'application/json',body:JSON.stringify(config)}));
+  const restored=await (await ok('read restored bucket configuration',()=>adminStorage(bucketRoute))).json();
+  assert.deepEqual({id:restored.id,name:restored.name,public:restored.public,file_size_limit:restored.file_size_limit,allowed_mime_types:restored.allowed_mime_types},config);
+  assert.equal(sql(policyQuery),policySnapshot);pass('bucket configuration and unchanged RLS verified');
+  await ok('restore original bytes and namespace as author',()=>call(route,{method:'POST',jwt:a.jwt,contentType:'image/jpeg',body:saved,extra:{'x-upsert':'false','cache-control':'no-store'}}));
+  const recovered=await ok('read recovered object as original author',()=>call(auth,{jwt:a.jwt}));
+  assert.equal(createHash('sha256').update(Buffer.from(await recovered.arrayBuffer())).digest('hex'),hash);
+  assert.equal(sql("select count(*) from storage.objects where bucket_id='request-photos'"),'1');
+  await deny('outsider cannot read restored object',()=>call(auth,{jwt:c.jwt}));
+  await deny('anonymous cannot read restored object',()=>call(pub));
+  pass('G1 synthetic storage bytes and private bucket restored');
+  console.log('G1_NATIVE_STORAGE_RECOVERY=PASS');
+ }finally{saved.fill(0)}
+
  await deny('other namespace upload rejected',()=>upload('/storage/v1/object/request-photos/'+b.id+'/'+uuid()+'.jpg'));
  await deny('anonymous public URL rejected',()=>call(pub));
  await deny('unassigned B cannot sign',()=>signAs(b));
