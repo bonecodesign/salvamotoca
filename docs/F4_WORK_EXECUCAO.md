@@ -1,12 +1,12 @@
 # F4 — roteiro de trabalho e homologação financeira
 
-**Projeto:** Salva Motoca! · **Dependências:** F1, PR #42 (F2) e PR #44 (F3). Este PR deve ficar empilhado sobre F3 até a revisão das fases anteriores.
+**Projeto:** Salva Motoca! · **Dependências:** F1–F3 integradas na main como candidatos/ensaios locais; homologação hospedada ainda pendente. PRs #42/#44 são históricos, não reabrir.
 
-**Estado:** regras matemáticas, assinatura fictícia de eventos e SQL candidato em PostgreSQL descartável. **Nenhuma integração financeira remota implantada, nenhuma conta ou cobrança criada.**
+**Estado:** regras matemáticas, assinatura fictícia de eventos e SQL candidato em PostgreSQL descartável. **Nenhuma integração financeira remota implantada ou cobrança real criada.**
 
 ## Restrições inegociáveis
 
-Não criar novo Supabase, contratar serviços, cadastrar dados bancários reais, usar modo live, criar PaymentIntent ou Checkout Session, solicitar transferência, estorno, notificações ou teste de valor real. Nunca publicar chaves secretas, tokens, fotos, comprovantes ou dados pessoais no GitHub.
+Não criar novo Supabase, contratar serviços, cadastrar dados bancários reais, usar modo live, criar PaymentIntent ou Checkout Session, solicitar transferência, estorno ou notificações neste roteiro offline. Operações sintéticas externas exigem sandbox dedicado identificado, escopo próprio e autorização específica; nunca usar valores reais. Nunca publicar chaves secretas, tokens, fotos, comprovantes ou dados pessoais no GitHub.
 
 ## Gate 0 — Decisões de negócio
 
@@ -65,4 +65,14 @@ Sem contrato/PSP homologado, prova de backup restaurável, revisão tributária/
 
 ### Prompt de continuidade no Work
 
-> Continue F4 de Salva Motoca! na branch feat/f4-pagamentos-protegidos-simulador-seguro. Leia primeiro docs/F4_WORK_EXECUCAO.md. Mantenha todas as flags desligadas e o Supabase existente intocado. Prepare backend e testes em branch isolada, sem criar pagamento, conta ou operação financeira real. Não habilite F4 ou faça merge como ativação. Documente evidências e bloqueadores, sobretudo backup, suporte PSP Brasil e homologação financeira, jurídica e técnica.
+> Continue F4 de Salva Motoca! a partir da main atual, sem reabrir branches históricas. Leia primeiro docs/F4_WORK_EXECUCAO.md. Mantenha todas as flags desligadas e o Supabase existente intocado. Prepare backend e testes em branch isolada, sem criar pagamento, conta ou operação financeira real. Não habilite F4 ou faça merge como ativação. Documente evidências e bloqueadores, sobretudo backup, suporte PSP Brasil e homologação financeira, jurídica e técnica.
+
+
+## Handoff financeiro em 06/12/2026 BRT
+
+- [#203](https://github.com/bonecodesign/salvamotoca/pull/203) encerrado sem merge. Run 47587080815 provisionou sandbox anônimo temporário; falhou na leitura de conta/saldo antes de criar cliente/intenção. Run 47588006297 falhou na criação; causa exata não demonstrada. Não repetir provisionamento anônimo automaticamente.
+- [#204](https://github.com/bonecodesign/salvamotoca/pull/204) integrado: recalcula subtotais a partir dos itens, rejeita redistribuição compensada; sete workflows/dez jobs aprovados. Não autentica a origem do orçamento nem homologa PSP.
+- Tentativa de criação do sandbox permanente no navegador TinyFish bloqueada por login; sem criação confirmada. O responsável decidiu deixar esta etapa para o Work, sem nova recarga ou repetição.
+- Work: abrir https://dashboard.stripe.com/sandboxes em sessão autenticada. Conferir se já existe sandbox exclusivo Salva Motoca!, criar apenas se ausente e sem custo, tipo geral em branco (não copiar live), país Brasil no ambiente de testes. Não selecionar os dois contextos existentes compartilhados. Confirmar nome, identificador de conta, país e test mode; não expor chaves. Usar primeiro o preflight somente leitura já integrado `scripts/f4-stripe-sandbox-readonly.cjs` com chave restrita privada, conforme requisitos do próprio script. Não enfraquecer seus gates.
+- Pagamentos sintéticos, Pix/cartão, Connect, webhooks, conciliação, estorno e repasse exigem autorização e roteiro isolado próprios após a validação da conta. Não confundir mock com transação confirmada nem ativar F4.
+- Estado G4: BLOCKED. RELEASE=NO_GO.
