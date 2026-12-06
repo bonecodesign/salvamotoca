@@ -1,10 +1,10 @@
 # FND-07 — Plano de implantação e marcos de lançamento
 
-**Versão 0.2 — roadmap sujeito à evidência, não cronograma prometido.**
+**Versão 0.3 — roadmap sujeito à evidência, não cronograma prometido (06/12/2026).**
 
 ## Objetivo final
 
-Lançar, após autorização, um piloto comercial controlado na praça aprovada de Belo Horizonte, Contagem e Betim com prestadores devidamente homologados, transações protegidas e operação de suporte capaz de resolver falhas.
+Lançar, após autorização, um piloto comercial controlado em microáreas de Belo Horizonte, sem ampliar automaticamente os limites históricos; a praça planejada do produto inclui Belo Horizonte, Contagem e Betim com prestadores devidamente homologados, transações protegidas e operação de suporte capaz de resolver falhas.
 
 ## Marcos com dependências
 
@@ -85,3 +85,17 @@ A [matriz F7](../F7_PLANO_DE_GATES.md) é a referência técnica dos gates; não
 Stripe permanece pendente: não misturar o sandbox compartilhado com outros projetos. Não criar segundo Supabase. Não publicar, contratar, ativar flags nem iniciar cobranças sem autorização. Limites históricos do piloto (SM-DEC-029) exigem confirmação do escopo com a praça posterior SM-DEC-048; não ampliar automaticamente participantes ou metas.
 
 **RELEASE=NO_GO.** Não repetir provas já concluídas sem mudança material ou requisito novo.
+
+
+## Continuidade atual — 06/12/2026 BRT
+
+Esta seção atualiza os estados históricos acima sem eliminar registros anteriores. Consulte [F7](../F7_PLANO_DE_GATES.md), [F1](../F1_WORK_EXECUCAO.md) e [F4](../F4_WORK_EXECUCAO.md) para critérios e evidências.
+
+1. **G1:** backup lógico e cópia durável demonstrados; Auth e Storage recuperados em laboratório. Falta cobertura atual adequada para escrita hospedada, incluindo tratamento autorizado das três contas temporárias. Não repetir restore histórico por rotina.
+2. **G2/G3:** Supabase existente reativado e auditado em leitura; nenhum indicador heurístico de automação externa encontrado. Conferir configuração de hooks/integrações no painel privado e cumprir G1 antes do teste A/C; B/pedidos só com isolamento demonstrado e autorização específica.
+3. **G4:** Stripe dedicado reservado ao Work; tentativas anteriores não homologaram pagamento. Não criar outro sandbox temporário ou usar ambiente compartilhado. #204 aprovado em CI.
+4. **G5/G6:** Android físico e testes operacionais remotos ainda não demonstrados; reaproveitar ensaios locais já aprovados.
+5. **G7:** design e marketing recuperados (#205), sem substituir marca nem autorizar divulgação. Concluir revisão jurídica/contábil e governança humana existentes.
+6. **G8:** piloto não liberado. Todos os gates críticos e aceite final são necessários; não ampliar automaticamente SM-DEC-029.
+
+Não promover nenhum gate remoto por documentação, simulação ou ausência de alertas. RELEASE=NO_GO.
