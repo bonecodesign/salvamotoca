@@ -55,7 +55,7 @@
 - Online manual com heartbeat atualizado: apto a novos pedidos, se habilitado.
 - Sem heartbeat por cerca de 90 segundos: inelegível para novo despacho; preservar pedidos anteriores.
 - Alternância frequente: monitorar eventual abuso sem punir automaticamente por problemas de conexão.
-- Convite e orçamento: janela de 5 minutos conforme SM-DEC-019/030; 10 ausências em 30 dias encaminhadas à revisão, falhas de entrega não contam e não há sanção automática. Notificações reais pendentes; não anunciar SLA.
+- Convite ao prestador: 5 minutos após confirmação autenticada de abertura; orçamento: 15 minutos para escolha do motociclista (SM-DEC-019/030, atualização de 20/11/2026). Convites sem prova de entrega não contam como ausência; 10 ausências em 30 dias encaminhadas à revisão, sem sanção automática. Notificações reais pendentes; não anunciar SLA.
 
 ## 6. Atendimento real — roteiro futuro sujeito a homologação
 

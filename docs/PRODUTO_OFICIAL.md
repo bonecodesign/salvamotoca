@@ -60,7 +60,7 @@ O projeto está em fase de MVP. Deve usar planos gratuitos quando possível, sem
 
 ## Regra de resposta do prestador
 
-- Prestador online tem **5 minutos** para aceitar ou recusar a solicitação.
+- Prestador online tem **5 minutos após confirmação autenticada de abertura do convite** para responder, conforme SM-DEC-019/030 (atualização de 20/11/2026). Sem prova de entrega/abertura, não registrar ausência.
 - Sem resposta no período, o pedido segue para o próximo prestador elegível.
 - **10 ausências em 30 dias** levam o perfil à revisão administrativa; não há bloqueio automático.
 - A regra depende de notificação entregue e registrada; seu acionamento fica pendente da implementação e homologação dos canais de aviso.
@@ -156,7 +156,7 @@ O pedido só é oferecido a prestadores que declararam atender os serviços sele
 
 ## Validade do orçamento
 
-- Cada orçamento enviado pelo prestador vale por **5 minutos**.
+- Cada orçamento enviado pelo prestador fica disponível por **15 minutos** para escolha do motociclista, conforme SM-DEC-030 atualizada em 20/11/2026. Esse prazo não se confunde com os 5 minutos do convite ao prestador ou da confirmação de conclusão.
 - Sem aceite nesse período, expira e a solicitação pode seguir para o próximo prestador elegível.
 - Qualquer mudança posterior de preço exige novo orçamento discriminado e novo aceite.
 
