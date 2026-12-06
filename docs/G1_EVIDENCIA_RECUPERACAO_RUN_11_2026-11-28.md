@@ -36,3 +36,22 @@ Consulta agregada somente leitura em 30/11/2026 02:02:24 UTC: 3 usuários Auth, 
 ### Reconciliação das contas de homologação
 
 Histórico de trabalho de 28/11 registra autorização de três contas fictícias temporárias para testes A/B/C, criação e confirmação, sem sessão ou objeto Storage validado. Consulta agregada confirmou que os três usuários atuais foram criados dentro da janela autorizada (18:37:26–18:40:00 UTC de 28/11); nenhum registra login, sessão ou objeto. A correspondência temporal e a contagem sustentam a origem de teste, sem leitura de identificadores individuais. Não criar contas duplicadas, não eliminar contas antes do término autorizado e não exportar hashes de senha para artefato de repositório público. Reutilizar as contas existentes mediante acesso Auth legítimo; concluir A/B/C, limpeza e reconferência do escopo G1. Se não houver acesso autenticado seguro, manter G2 bloqueado. Nenhuma nova escrita hospedada nesta rodada.
+
+
+## Comparação do catálogo hospedado com referência histórica — 06/12/2026 BRT
+
+No projeto existente ACTIVE_HEALTHY, foi executado exclusivamente o SELECT extraído de `scripts/g1-reconcile-historical-catalog.sql`, confrontando suas nove classes com os valores históricos já registrados em `g1_expected`. Não foi executada nenhuma parte de DDL, ajuste ACL, política, tabela temporária ou reconciliação destrutiva do script. O resultado devolveu apenas contagens e igualdade dos digests MD5.
+
+| Classe | Referência | Atual | Digest igual |
+|---|---:|---:|---|
+| column_acl | 36 | 36 | sim |
+| constraints | 65 | 65 | sim |
+| function_acl | 29 | 29 | sim |
+| functions | 9 | 9 | sim |
+| indexes | 29 | 29 | sim |
+| policies | 20 | 20 | sim |
+| relation_acl | 234 | 234 | sim |
+| rls | 13 | 13 | sim |
+| triggers | 2 | 2 | sim |
+
+**9/9 componentes coincidentes.** Escopo estritamente limitado às definições e classes da consulta histórica, que abrange relações públicas, funções public/private e policies públicas/Storage objects. Os dois triggers desta consulta pertencem à aplicação; não contradizem os 13 triggers dos quatro esquemas auditados anteriormente. MD5 detecta drift nesse escopo e não autentica origem ou conteúdo. Não foi comparado o conteúdo de tabelas, nem realizado novo restore; não abrange todo Auth/Storage gerenciado, bytes, serviços externos ou chaves. A coincidência estrutural não elimina a diferença de dados Auth posterior ao backup #11, não autoriza escrita hospedada nem libera G2. Próxima ação conforme roteiro F1 atualizado no #206. RELEASE=NO_GO.
