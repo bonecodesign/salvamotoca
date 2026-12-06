@@ -90,7 +90,7 @@ test("URL assinada deve corresponder ao mesmo objeto, domínio e token único",(
 });
 function transportFixture(mode="ok"){
  const a=randomUUID(),c=randomUUID();
- let bytes=null,objectPath=null,expired=false,deleted=0,waited=0,anonymousSignedReads=0;
+ let bytes=null,objectPath=null,expired=false,deleted=0,waited=0,anonymousSignedReads=0,logouts=[];
  const response=(status,data)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json"}});
  const missing=()=>response(400,{error:"not_found",message:"Object not found"});
  const request=async(raw,options={})=>{
@@ -98,7 +98,15 @@ function transportFixture(mode="ok"){
   assert.equal(url.origin,PROJECT_URL);
   if(url.pathname==="/auth/v1/token"){
    const data=JSON.parse(options.body);
+   if(mode==="second_login_failure"&&!data.email.startsWith("author"))throw new Error("login transport failure");
+   if(mode==="first_login_failure"&&data.email.startsWith("author"))throw new Error("login transport failure");
    return response(200,{access_token:data.email.startsWith("author")?"fixture-a":"fixture-c",user:{id:data.email.startsWith("author")?a:c}});
+  }
+  if(url.pathname==="/auth/v1/logout"){
+   assert.equal(method,"POST");assert.equal(url.searchParams.get("scope"),"local");
+   logouts.push(jwt);
+   if(mode==="logout_failed"&&jwt==="Bearer fixture-c")return response(503,{});
+   return new Response(null,{status:204});
   }
   if(method==="DELETE"){
    assert.equal(jwt,"Bearer fixture-a");assert.deepEqual(JSON.parse(options.body).prefixes,[objectPath]);deleted++;
@@ -127,22 +135,42 @@ function transportFixture(mode="ok"){
   return response(mode==="bad_denial"?429:403,{});
  };
  return {request,wait:async ms=>{assert.ok(ms>=23000);waited++;expired=true;},
-  state:()=>({deleted,waited,anonymousSignedReads})};
+  state:()=>({deleted,waited,anonymousSignedReads,logouts})};
 }
 test("ensaio completo verifica bytes assinados, expiração e ausência após limpeza",async()=>{
  const f=transportFixture();
  await exerciseStorage(goodEnv(),goodProof(),f);
- assert.deepEqual(f.state(),{deleted:1,waited:1,anonymousSignedReads:2});
+ assert.deepEqual(f.state(),{deleted:1,waited:1,anonymousSignedReads:2,logouts:["Bearer fixture-c","Bearer fixture-a"]});
 });
 test("nega URL externa, bytes alterados, cache persistente e falsas negativas; limpa mesmo em falha",async()=>{
  for(const mode of ["foreign_url","wrong_bytes","still_live","rate_limit","cleanup_denied","bad_denial","upload_timeout"]){
   const f=transportFixture(mode);
   await assert.rejects(()=>exerciseStorage(goodEnv(),goodProof(),f),undefined,mode);
   assert.equal(f.state().deleted,1,mode);
+  assert.deepEqual(f.state().logouts,["Bearer fixture-c","Bearer fixture-a"],mode);
  }
 });
 test("sem prova válida nenhum transporte é chamado",async()=>{
  const proof=goodProof();proof.scope_reviewed=false;let called=0;
  await assert.rejects(()=>exerciseStorage(goodEnv(),proof,{request:()=>{called++},wait:()=>{}}));
  assert.equal(called,0);
+});
+
+test("falha de segundo login encerra sessão A sem tocar no Storage",async()=>{
+ const f=transportFixture("second_login_failure");
+ await assert.rejects(()=>exerciseStorage(goodEnv(),goodProof(),f),/limpeza de sessão pendente/);
+ assert.equal(f.state().deleted,0);
+ assert.deepEqual(f.state().logouts,["Bearer fixture-a"]);
+});
+test("falha de primeiro login não presume que sessão desconhecida foi encerrada",async()=>{
+ const f=transportFixture("first_login_failure");
+ await assert.rejects(()=>exerciseStorage(goodEnv(),goodProof(),f),/limpeza de sessão pendente/);
+ assert.equal(f.state().deleted,0);
+ assert.deepEqual(f.state().logouts,[]);
+});
+test("logout falho reprova homologação e não impede limpeza da outra sessão",async()=>{
+ const f=transportFixture("logout_failed");
+ await assert.rejects(()=>exerciseStorage(goodEnv(),goodProof(),f),/limpeza de sessão pendente/);
+ assert.equal(f.state().deleted,1);
+ assert.deepEqual(f.state().logouts,["Bearer fixture-c","Bearer fixture-a"]);
 });
