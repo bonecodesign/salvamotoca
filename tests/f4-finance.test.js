@@ -176,3 +176,25 @@ test("SM-DEC-045/046: F2 and F3 quote handoff to F4 uses same service-only commi
   assert.equal(result.paymentAllowed,false);
  }
 });
+
+test("F4: recusa alteração compensada entre serviço e deslocamento",()=>{
+ for(const [serviceCents,travelCents] of [[22000,5000],[27000,0],[0,27000],[-1,27001],[500001,-473001],[Number.MAX_SAFE_INTEGER,-Number.MAX_SAFE_INTEGER+27000]]){
+  const q={...quote(),serviceCents,travelCents};
+  assert.equal(q.serviceCents+q.travelCents,q.quoteTotalCents);
+  assert.throws(()=>F.costBreakdown({quote:q}),/alterar preço/);
+ }
+});
+test("F4: recusa alteração nas linhas mesmo com o subtotal preservado",()=>{
+ const q=quote();
+ q.items[0].amountCents=22000;
+ q.items[1].amountCents=5000;
+ assert.throws(()=>F.costBreakdown({quote:q}),/alterar preço/);
+});
+test("F4: exige linhas canônicas válidas para recalcular comissão",()=>{
+ const q=quote();
+ assert.throws(()=>F.costBreakdown({quote:{...q,items:undefined}}),/incompleto/);
+ assert.throws(()=>F.costBreakdown({quote:{...q,items:[...q.items,{kind:"part",code:"material",amountCents:100}]}}),/Tipo de item/);
+ assert.throws(()=>F.costBreakdown({quote:{...q,items:[...q.items,{kind:"service",code:"reboque_moto",amountCents:100}]}}),/repetido/);
+ const roundTrip=JSON.parse(JSON.stringify(q));
+ assert.equal(F.costBreakdown({quote:roundTrip}).commissionCents,4600);
+});

@@ -67,9 +67,19 @@
       Number.isSafeInteger(quote.travelCents)&&quote.partsCents===0&&
       quote.materialsIncludedInService===true,
       "Orçamento aceito do servidor obrigatório.");
-    const subtotal=quote.serviceCents+quote.travelCents;
-    requireCondition(subtotal===quote.quoteTotalCents,
-      "Não é permitido alterar preço aceito.");
+    // Never trust cached totals supplied alongside the accepted line items.
+    // A balanced alteration of service/travel can otherwise change the fees
+    // without changing the quote total. Authority still belongs to the server.
+    const canonical=quoteSnapshot({
+      quoteId:quote.quoteId,requestId:quote.requestId,
+      items:quote.items,status:quote.status
+    });
+    requireCondition(quote.serviceCents===canonical.serviceCents&&
+      quote.travelCents===canonical.travelCents&&
+      quote.quoteTotalCents===canonical.quoteTotalCents,
+      "Não é permitido alterar preço aceito ou composição do orçamento.");
+    quote=canonical;
+    const subtotal=canonical.quoteTotalCents;
     cents(subtotal,"Subtotal",100);
     const riderFeeCents=Math.floor((quote.serviceCents*RIDER_FEE_BPS+5000)/10000);
     const providerFeeCents=Math.floor((quote.serviceCents*PROVIDER_FEE_BPS+5000)/10000);
