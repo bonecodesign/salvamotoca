@@ -146,3 +146,18 @@ A conta Stripe conectada é não-live, mas a auditoria não criou sandbox, conta
 A execução manual [#10](https://github.com/bonecodesign/salvamotoca/actions/runs/46026655124), no commit `e29f94af75931a0d766c6ab7d9d0771845c65683`, concluiu exportação lógica somente leitura do Supabase de TESTES e restauração bem-sucedida em PostgreSQL 17 descartável. O artefato privado é cifrado e tem retenção curta; a execução não alterou o Supabase hospedado. A evidência pública sem segredos está em [G1_EVIDENCIA_RECUPERACAO_ARTEFATO_2026-11-27.md](G1_EVIDENCIA_RECUPERACAO_ARTEFATO_2026-11-27.md).
 
 A promoção é limitada: a recuperação confirmada inclui `public`, `private` e `supabase_migrations`, com stubs estritamente temporários no laboratório. Auth gerenciado, bytes de Storage e uma cópia durável fora do GitHub não foram comprovados. O workflow interrompe a execução se houver objetos Storage, justamente para não alegar cobertura inexistente. Assim, G1 não autoriza escrita hospedada nem libera G2; o estado global continua **RELEASE=NO_GO**.
+
+
+## Caminho crítico reconciliado — 06/12/2026 BRT (estado mais recente)
+
+| Gate / área | Evidência existente | Pendência real |
+|---|---|---|
+| G0 | testes estáticos e flags desligadas; main conferida até #205 | reconferir antes do piloto |
+| G1 | backup lógico run #11 e cópia Dropbox; recuperação Auth #200 e Storage #202 locais | escopo hospedado atual, contas temporárias e recuperação adequada |
+| G2/G3 | auditoria de catálogo, Auth/Storage e jornadas locais | homologação privada A/B/C, RPCs, automações e migrações candidatas com autorização |
+| G4 | contrato Stripe offline; #203 encerrado, #204 aprovado | sandbox exclusivo permanente no Work e homologação PSP |
+| G5/G6 | jornadas locais, concorrência, navegador e cache | validação remota autorizada e Android físico |
+| G7 | minutas jurídicas, governança, [Design System](design-system/README.md) e [marketing](marketing/01_MANUAL_DE_MARKETING.md) recuperados em #205 | revisão humana jurídica/fiscal, operador, canal/plantão, vetor final/validação visual |
+| G8 | piloto documentado, nenhuma ativação | aceite final após gates críticos, limites SM-DEC-029 e cobertura demonstrada |
+
+Auditoria 06/12: ACTIVE_HEALTHY, zero Edge Functions listadas, pg_cron e pg_net ausentes, 13 triggers não internos habilitados nos quatro esquemas examinados, zero marcadores heurísticos de chamadas externas, zero tabelas públicas sem RLS. Limitações e próxima ação em [F1](F1_WORK_EXECUCAO.md); sandbox e falhas em [F4](F4_WORK_EXECUCAO.md). Nenhuma escrita hospedada. Seis flags de config.js continuam false. Não repetir provas aprovadas sem mudança material. Não acrescentar escopo, contratar serviços, divulgar ou operar comercialmente. RELEASE=NO_GO.
