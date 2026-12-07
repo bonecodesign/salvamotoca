@@ -55,3 +55,20 @@ No projeto existente ACTIVE_HEALTHY, foi executado exclusivamente o SELECT extra
 | triggers | 2 | 2 | sim |
 
 **9/9 componentes coincidentes.** Escopo estritamente limitado às definições e classes da consulta histórica, que abrange relações públicas, funções public/private e policies públicas/Storage objects. Os dois triggers desta consulta pertencem à aplicação; não contradizem os 13 triggers dos quatro esquemas auditados anteriormente. MD5 detecta drift nesse escopo e não autentica origem ou conteúdo. Não foi comparado o conteúdo de tabelas, nem realizado novo restore; não abrange todo Auth/Storage gerenciado, bytes, serviços externos ou chaves. A coincidência estrutural não elimina a diferença de dados Auth posterior ao backup #11, não autoriza escrita hospedada nem libera G2. Próxima ação conforme roteiro F1 atualizado no #206. RELEASE=NO_GO.
+
+
+## Delimitação do conteúdo gerenciado — 07/12/2026 BRT
+
+Inventário somente leitura de pg_class/pg_namespace, incluindo relações de tabela, particionadas (raiz) e estrangeiras em auth/storage; 37 relações encontradas, todas tabelas ordinárias (27 Auth, 10 Storage). Em um SELECT agregado de contagens dessas 37 tabelas, somente cinco apresentaram linhas:
+
+| Relação | Linhas |
+|---|---:|
+| auth.users | 3 |
+| auth.identities | 3 |
+| auth.schema_migrations | 85 |
+| storage.buckets | 1 |
+| storage.migrations | 82 |
+
+As outras 32 tabelas apresentaram zero linhas, incluindo registros de auditoria Auth, instâncias, provedores OAuth/SSO/SAML, sessões/tokens, MFA, WebAuthn, objetos, uploads multipart, buckets analíticos/vetoriais e índices vetoriais. Nenhum conteúdo de usuário, segredo, hash de senha, identificador individual ou token foi extraído. Contagens são um retrato momentâneo e não provam conteúdo, configuração externa ou compatibilidade entre versões dos serviços.
+
+**Implicação operacional G1:** o núcleo de dados Auth a preservar neste retrato é users/identities; o bucket e suas políticas/configuração precisam ser preservados, e não há bytes de objetos a exportar neste momento. Os históricos internos Auth/Storage são referência de compatibilidade, não instrução para sobrescrever tabelas de migrações gerenciadas. O ensaio nativo #200 já comprova restauração de users/identities sintéticos em estrutura compatível; #202 comprova recuperação local do bucket e bytes. Antes de exportar dados hospedados, usar sessão privada, destino local descartável com versões compatíveis, custódia independente e verificação do escopo imediatamente antes/depois; preservar logs/configurações externos conforme aplicável. Não colocar dump Auth ou hashes de senha em artefatos do repositório público. O #210, com CI aprovada, restringe o destino do fallback SQL existente, mas esse fallback continua bloqueando Auth não vazio deliberadamente. Não alterar o guard para forçar execução. Não declarar recuperação integral comprovada nem excluir as contas. Próximo passo: recuperação privada adequada ao escopo e checagem administrativa de origem das contas e hooks, conforme F1. RELEASE=NO_GO.
