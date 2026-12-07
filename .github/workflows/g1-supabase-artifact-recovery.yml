@@ -23,7 +23,6 @@ jobs:
     environment: g1-backup-testes
     env:
       G1_CONFIRM: ${{ inputs.confirm }}
-      G1_SUPABASE_DB_URL: ${{ secrets.G1_SUPABASE_DB_URL }}
       G1_AGE_RECIPIENT: ${{ vars.G1_AGE_RECIPIENT }}
     steps:
       - name: "Negar execução fora do fluxo de TESTES"
@@ -34,16 +33,23 @@ jobs:
           [[ "$GITHUB_REF" == "refs/heads/main" ]]
           [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]
           [[ "$G1_CONFIRM" == "BACKUP_TESTES_SALVAMOTOCA" ]]
-          [[ -n "$G1_SUPABASE_DB_URL" ]]
           [[ "$G1_AGE_RECIPIENT" =~ ^age1[0-9a-z]{58}$ ]]
           echo "G1_MANUAL_TEST_BACKUP_GUARD=PASS"
+
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: "Exportar SQL consistente e conferir escopo gerenciado"
         id: export
         shell: bash
+        env:
+          G1_SUPABASE_DB_URL: ${{ secrets.G1_SUPABASE_DB_URL }}
         run: |
           set -euo pipefail
           umask 077
+          # Reuse the approved tenant/host/port/TLS guard before any DB call.
+          python3 scripts/g1-validate-db-url.py
           tmp="$(mktemp -d "$RUNNER_TEMP/g1-artifact.XXXXXXXX")"
           echo "tmp=$tmp" >> "$GITHUB_OUTPUT"
           cleanup() { rm -rf -- "$tmp"; }
