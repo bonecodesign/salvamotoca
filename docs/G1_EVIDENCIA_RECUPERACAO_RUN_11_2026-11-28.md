@@ -87,3 +87,21 @@ Projeto de TESTES existente reativado e confirmado ACTIVE_HEALTHY, PostgreSQL 17
 Total: 3 usuários, todos com e-mail confirmado, 0 refresh tokens, 0 objetos Storage, 1 bucket e 3 policies Storage. Nenhum rótulo funcional A/B/C foi identificado pelos critérios de nomes testados. A consulta histórica de logs da janela de criação não retornou eventos; não constitui prova de ausência de eventos. O registro anterior de criação de três contas fictícias, a coincidência temporal individual, os domínios reservados e as identidades correspondentes sustentam a classificação das três como contas de homologação. Critério SM-L01 de origem de teste atendido por evidência individual não identificadora; não comprova ator administrativo ou atribuição de papel A/B/C. Antes de reutilização ou eventual substituição, permanece necessária a conferência privada dos papéis/identidades, legitimidade do acesso, hooks, dependências atuais, cobertura/custódia G1 e autorizações aplicáveis.
 
 Nenhuma conta excluída, recriada, autenticada ou modificada; nenhum dump novo ou restauração Auth hospedada realizada. A reativação foi do projeto existente, sem criação de outro projeto. As provas anteriores permanecem válidas no escopo declarado. G1 parcial; SM-L02–05 ainda não integralmente concluídas; não promover G2 nem publicar. RELEASE=NO_GO.
+
+
+## SM-L03 — preservação comprovada de configuração e políticas Storage (12/12/2026 BRT)
+
+Consulta SELECT após reativação do único projeto de TESTES. Comparação da configuração hospedada com a migration versionada [F1](../supabase/migrations/20261114020317_f1_solicitacao_dados_foto_privada.sql) e do digest SHA-256 das definições integrais de policies em pg_policies (ordem por policyname, JSONB, UTF-8) com o baseline protegido em [g1-verify-managed-scope.py](../scripts/g1-verify-managed-scope.py).
+
+| Verificação | Resultado |
+|---|---|
+| Total de buckets | 1 |
+| ID/nome request-photos, privado, limite 5242880 bytes, MIME image/jpeg | Correspondência exata |
+| Total de objetos | 0 |
+| Total de policies no esquema Storage | 3 |
+| Digest das policies de storage.objects igual ao baseline de 22/11/2026 | Sim |
+| RLS storage.objects e storage.buckets | Habilitada em ambas |
+
+A configuração e as três definições de policies estão preservadas no código versionado. A migration F1 é a fonte reproduzível; o hash protegido confirma ausência de divergência das definições hospedadas em relação ao baseline. No escopo atual de zero objetos, não existem bytes de arquivos a preservar. O ensaio nativo #202 ([run](https://github.com/bonecodesign/salvamotoca/actions/runs/47586440149)) já demonstrou recuperação de configuração do bucket via API, bytes sintéticos e preservação das policies existentes, não uma restauração real de todas as policies hospedadas. **SM-L03 concluída no escopo de preservação da configuração/policies atuais.** Não equivale a recuperação integral do Storage em novo ambiente, nem prova configurações externas ao catálogo ou políticas futuras. Revalidar o escopo no instante da exportação privada; SM-L02/04/05 permanecem pendentes de comprovação integral. Nenhuma escrita, novo backup, recriação de bucket, teste repetido ou promoção de gate.
+
+Disponibilidade de infraestrutura: listagem de repositórios acessíveis de Salva Motoca!/BorrachaJá identificou somente salvamotoca público. Não utilizar outro projeto, publicar conteúdo Auth ou desativar proteções. A recuperação real Auth permanece dependente de ambiente privado e acesso legítimo, conforme F1. RELEASE=NO_GO.
