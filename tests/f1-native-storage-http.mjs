@@ -119,6 +119,12 @@ function compareManagedRecoveryCatalog(){
  const storage=h[3]==='82'&&h[4]==='7e1744d0bddade92fb91ce75921b7d1c';
  console.log('SM_L04 postgres_major='+ (pg?'MATCH':'DIFFERENT')+' auth_history='+ (auth?'MATCH':'DIFFERENT')+' storage_history='+ (storage?'MATCH':'DIFFERENT')+' local_auth_migrations='+ (/^[0-9]+$/.test(h[1])?h[1]:'UNKNOWN')+' local_storage_migrations='+ (/^[0-9]+$/.test(h[3])?h[3]:'UNKNOWN'));
  console.log('SM_L04_MANAGED_CATALOG='+ (all&&pg&&auth&&storage?'SELECTED_FINGERPRINTS_MATCH':'DIFFERENCES_REQUIRE_REVIEW'));
+ // Identify whether the discrepancy is precisely the final hosted migration.
+ // Baselines omit only the named latest entry, without modifying either database.
+ const authPrefix=h[1]==='84'&&h[2]==='89b5e505220d565bc38e8092af7b6c0f';
+ const storagePrefix=h[3]==='81'&&h[4]==='28a0165b04725c753731efbce3efae11';
+ console.log('SM_L04_AUTH_HISTORY_MINUS_20261116120000='+ (authPrefix?'MATCH':'DIFFERENT'));
+ console.log('SM_L04_STORAGE_HISTORY_MINUS_81='+ (storagePrefix?'MATCH':'DIFFERENT'));
  console.log('SM_L04_REAL_RECOVERY_PROVEN=FALSE');
 }
 async function main(){
