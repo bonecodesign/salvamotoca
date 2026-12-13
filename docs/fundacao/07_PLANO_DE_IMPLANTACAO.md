@@ -119,15 +119,15 @@ Não promover nenhum gate remoto por documentação, simulação ou ausência de
 
 ### Checklist oficial de 65 demandas — correção de 12/12/2026
 
-As 65 demandas originais são a unidade de acompanhamento, em dez áreas e seis blocos de execução. Os 41 agrupamentos do PR #212 permanecem abaixo somente como roteiro e critérios de aceite, sem contagem adicional. As 12 áreas complementares da issue #28 permanecem no bloco 5. Linha de base inicial: 0/65. Atualização de 12/12/2026: 2/65 (SM-L01 e SM-L03); preservar todas as evidências parciais anteriores.
+As 65 demandas originais são a unidade de acompanhamento, em dez áreas e seis blocos de execução. Os 41 agrupamentos do PR #212 permanecem abaixo somente como roteiro e critérios de aceite, sem contagem adicional. As 12 áreas complementares da issue #28 permanecem no bloco 5. Linha de base inicial: 0/65. Atualização de 13/12/2026: 3/65 (SM-L01, SM-L03 e SM-L04); preservar todas as evidências parciais anteriores.
 
 #### Backup e recuperação (B1/G1)
 
 - [x] SM-L01 — Confirmar individualmente a origem das três contas temporárias. **Concluído em 12/12/2026**, no escopo de classificação da origem de teste; [evidência individual anonimizada](../G1_EVIDENCIA_RECUPERACAO_RUN_11_2026-11-28.md#sm-l01--reconciliação-individual-de-origem-de-teste-12122026-brt). Atribuição A/B/C e acesso legítimo ainda pendentes; não autoriza exclusão.
 - [ ] SM-L02 — Comprovar recuperação privada adequada ao Auth hospedado.
 - [x] SM-L03 — Preservar configuração e políticas do Storage. **Concluído em 12/12/2026**, no escopo de preservação: configuração hospedada idêntica à migration, três policies com digest coincidente, RLS ativa e zero objetos. [Evidência](../G1_EVIDENCIA_RECUPERACAO_RUN_11_2026-11-28.md#sm-l03--preservação-comprovada-de-configuração-e-políticas-storage-12122026-brt). Recuperação integral em novo ambiente ainda pendente.
-- [ ] SM-L04 — Verificar compatibilidade do ambiente de recuperação.
-- [ ] SM-L05 — Confirmar custódia independente e cobertura do backup atualizado.
+- [x] SM-L04 — Verificar compatibilidade do ambiente de recuperação. **Concluído em 13/12/2026**, no escopo do runtime descartável selecionado: PostgreSQL 17, Auth v2.199.0-r0, Storage v1.97.2-r0, históricos 85/82 e assinaturas de colunas/restrições das quatro relações coincidentes; 50 verificações HTTP aprovadas ([PR #219](https://github.com/bonecodesign/salvamotoca/pull/219), [run 49179802560](https://github.com/bonecodesign/salvamotoca/actions/runs/49179802560)). Revalidar a origem antes da restauração privada; não equivale à prova de recuperação real nem de toda configuração externa.
+- [ ] SM-L05 — Confirmar custódia independente e cobertura do backup atualizado. **Parcial (13/12/2026):** cópia histórica cifrada ainda presente no cofre existente, 107638 bytes; listagem de links diretos da pasta e arquivo não retornou links. Metadados indicam arquivo identificado como chave privada junto ao backup; custódia independente ainda não comprovada. Não acessar conteúdo da chave, mover ou excluir arquivos sem autorização; comprovar separação e recuperação antes de finalizar. Cópia atual das três contas ainda pendente.
 
 #### Supabase e segurança (B2/G2)
 
@@ -312,6 +312,6 @@ Os itens B1–B6 abaixo detalham os requisitos e não são um segundo checklist 
 3. Cada item só é marcado concluído mediante evidência: data, ambiente, escopo, resultado, link PR/run/relatório e aprovação quando exigida. Status: PENDENTE, EM_EXECUÇÃO, BLOQUEADO, PARCIAL ou CONCLUÍDO. Não promover por documentação, tentativa ou ausência de erro. Atualizar este checklist mestre e referenciar as issues existentes, sem contar itens duplicados.
 4. Relatórios: número de demandas SM-L01–SM-L65 concluídas sobre 65 (contagem sem pesos; não mede esforço), progresso nas dez áreas e seis blocos e gates aprovados separadamente; registrar SM-IA-01 separadamente como expansão opcional, sem efeito no progresso obrigatório. Linha de base de gates: 1/9 aprovado no escopo G0, 2/9 parciais, 6/9 bloqueados; não chamar 11,1% de percentual de desenvolvimento.
 5. Não contratar, gerar custos, instalar novos plugins, usar TinyFish tarifado, expor credenciais, criar outro Supabase, alterar ambiente hospedado sem autorização específica, publicar ou iniciar operação comercial. Agrupar intervenções humanas indispensáveis. Preservar dados, provas e autorizações existentes.
-6. **Ponto de retomada:** SM-L02, SM-L04 e SM-L05, bloco 1, recuperação privada adequada às três contas/identidades; não repetir a auditoria #211 ou os testes #210 sem mudança material. Consultar F1/F4 e F7 antes da execução. Na ausência de acesso privado indispensável, registrar bloqueio e avançar apenas em demandas independentes autorizadas.
+6. **Ponto de retomada:** SM-L02 e SM-L05, bloco 1, recuperação privada adequada às três contas/identidades; não repetir a auditoria #211 ou os testes #210 sem mudança material. Consultar F1/F4 e F7 antes da execução. Na ausência de acesso privado indispensável, registrar bloqueio e avançar apenas em demandas independentes autorizadas.
 
 **RELEASE=NO_GO.** Aprovar esta meta é aprovar o plano de fechamento, não liberar o piloto nem a produção. Nenhuma data de lançamento foi estabelecida.
