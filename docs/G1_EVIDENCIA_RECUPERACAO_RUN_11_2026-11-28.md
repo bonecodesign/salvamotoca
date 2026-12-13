@@ -105,3 +105,21 @@ Consulta SELECT após reativação do único projeto de TESTES. Comparação da 
 A configuração e as três definições de policies estão preservadas no código versionado. A migration F1 é a fonte reproduzível; o hash protegido confirma ausência de divergência das definições hospedadas em relação ao baseline. No escopo atual de zero objetos, não existem bytes de arquivos a preservar. O ensaio nativo #202 ([run](https://github.com/bonecodesign/salvamotoca/actions/runs/47586440149)) já demonstrou recuperação de configuração do bucket via API, bytes sintéticos e preservação das policies existentes, não uma restauração real de todas as policies hospedadas. **SM-L03 concluída no escopo de preservação da configuração/policies atuais.** Não equivale a recuperação integral do Storage em novo ambiente, nem prova configurações externas ao catálogo ou políticas futuras. Revalidar o escopo no instante da exportação privada; SM-L02/04/05 permanecem pendentes de comprovação integral. Nenhuma escrita, novo backup, recriação de bucket, teste repetido ou promoção de gate.
 
 Disponibilidade de infraestrutura: listagem de repositórios acessíveis de Salva Motoca!/BorrachaJá identificou somente salvamotoca público. Não utilizar outro projeto, publicar conteúdo Auth ou desativar proteções. A recuperação real Auth permanece dependente de ambiente privado e acesso legítimo, conforme F1. RELEASE=NO_GO.
+
+
+## SM-L04 — diagnóstico de compatibilidade gerenciada (13/12/2026 BRT)
+
+O [PR #218](https://github.com/bonecodesign/salvamotoca/pull/218) e a [execução 49126044877](https://github.com/bonecodesign/salvamotoca/actions/runs/49126044877), commit 683a1be8418a24268a313765b1cd81a7e7d69728, concluíram o ensaio nativo descartável com sucesso. Comparação de catálogo por SELECT somente leitura na origem e no runtime local, sem registros de usuário: colunas (nome, tipo, nulabilidade, identidade e geração) e restrições (tipo e definição) das quatro relações, ordenadas e resumidas por MD5. Não compara defaults de colunas, índices independentes, triggers, funções, permissões ou configuração de serviços.
+
+| Relação | Colunas origem/local | Restrições origem/local | Assinaturas |
+|---|---|---|---|
+| auth.identities | 9/9 | 3/3 | iguais |
+| auth.users | 35/35 | 3/3 | iguais |
+| storage.buckets | 14/14 | 6/6 | iguais |
+| storage.objects | 15/15 | 2/2 | iguais |
+
+PostgreSQL major 17 coincidente. Históricos gerenciados divergentes: Auth 85 na origem e 84 no runtime; Storage 82 na origem e 81 no runtime. A execução demonstrou também restauração e autenticação das três identidades exclusivamente sintéticas, recuperação de bucket e bytes sintéticos, isolamento e expiração de URL assinada, conforme log. **SM-L04 parcial: a compatibilidade integral não foi comprovada.**
+
+Investigação complementar somente leitura identificou as últimas entradas hospedadas: Auth versão `20261116120000` e Storage id 81, `s3-multipart-uploads-parts-index`. O diagnóstico foi estendido para confrontar os históricos locais com os históricos hospedados excluindo somente essas entradas (MD5 dos conjuntos ordenados: Auth `89b5e505220d565bc38e8092af7b6c0f`; Storage `28a0165b04725c753731efbce3efae11`). Resultado dessa comparação ainda pendente no momento do registro. A diferença de contagem não prova sozinha que somente a última migration falta. Não aplicar migrations gerenciadas manualmente, não alterar tabelas de histórico, não presumir que MD5 autentica origem ou certifica restauração. A próxima decisão depende dessa comparação e da identificação de runtime oficialmente compatível.
+
+Nenhuma gravação hospedada, nenhuma extração de conteúdo de Auth, nenhum novo backup real, nenhuma autorização de recuperação de dados privados em CI público. G1 parcial, SM-L02/04/05 pendentes, RELEASE=NO_GO.

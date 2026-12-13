@@ -91,7 +91,45 @@ function signedPath(v){
  assert.ok(u.pathname.startsWith('/storage/v1/object/sign/request-photos/'));
  return u.pathname+u.search;
 }
+// SM-L04: compare non-sensitive hosted catalog fingerprints against the native
+// recovery candidate. This is a diagnostic, not permission to restore real data.
+// No hosted URL, account row, secret, dump or token is accessed by this check.
+function compareManagedRecoveryCatalog(){
+ const expected=[
+  ['auth.identities',9,'72c0149b470a4c4bc4a4d914441c0447',3,'025453d4fd61621f0c2f78aaae711cb1'],
+  ['auth.users',35,'8eacd88ce6f9fb6953ac96a615cf5d3c',3,'ee8c295c753802ff3cbbc0e754afd178'],
+  ['storage.buckets',14,'54e5006ee7a9c8a25ae355939207436f',6,'e837dd26a2c4a14e575896fcec7dc3aa'],
+  ['storage.objects',15,'7f01c1e11ccad1fae89863c5a5c47912',2,'ab1346efa8a0cc315dc9a7c90753f204']
+ ];
+ const catalogQuery=`WITH targets AS (SELECT c.oid,n.nspname||'.'||c.relname AS relation FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE (n.nspname,c.relname) IN (('auth','users'),('auth','identities'),('storage','buckets'),('storage','objects'))), columns AS (SELECT t.relation,jsonb_agg(jsonb_build_array(a.attname,format_type(a.atttypid,a.atttypmod),a.attnotnull,a.attidentity::text,a.attgenerated::text) ORDER BY a.attname) AS signature FROM targets t JOIN pg_attribute a ON a.attrelid=t.oid WHERE a.attnum>0 AND NOT a.attisdropped GROUP BY t.relation), constraints AS (SELECT t.relation,jsonb_agg(jsonb_build_array(c.contype::text,pg_get_constraintdef(c.oid,false)) ORDER BY c.contype,pg_get_constraintdef(c.oid,false)) AS signature FROM targets t JOIN pg_constraint c ON c.conrelid=t.oid GROUP BY t.relation) SELECT c.relation,jsonb_array_length(c.signature) AS column_count,md5(c.signature::text) AS column_signature,jsonb_array_length(coalesce(k.signature,'[]'::jsonb)) AS constraint_count,md5(coalesce(k.signature,'[]'::jsonb)::text) AS constraint_signature FROM columns c LEFT JOIN constraints k USING(relation) ORDER BY c.relation;`;
+ const historyQuery=`SELECT current_setting('server_version_num')::int / 10000 AS postgres_major, (SELECT count(*) FROM auth.schema_migrations) AS auth_migrations, (SELECT md5(coalesce(string_agg(version::text,',' ORDER BY version::text),'')) FROM auth.schema_migrations) AS auth_history_digest, (SELECT count(*) FROM storage.migrations) AS storage_migrations, (SELECT md5(coalesce(string_agg(id::text||':'||name,',' ORDER BY id),'')) FROM storage.migrations) AS storage_history_digest;`;
+ // psql -tA returns pipe-separated rows; compare only fixed catalog fields.
+ const actual=new Map(sql(catalogQuery).split('\n').map(line=>{const row=line.split('|');return [row[0],row];}));
+ let all=true;
+ for(const [name,cols,colHash,cons,conHash] of expected){
+  const row=actual.get(name);
+  const columnsMatch=!!row && row[1]===String(cols) && row[2]===colHash;
+  const constraintsMatch=!!row && row[3]===String(cons) && row[4]===conHash;
+  all=all&&columnsMatch&&constraintsMatch;
+  console.log('SM_L04 '+name+' columns='+ (columnsMatch?'MATCH':'DIFFERENT')+' constraints='+ (constraintsMatch?'MATCH':'DIFFERENT')+' local_columns='+ (row&&/^[0-9]+$/.test(row[1])?row[1]:'UNKNOWN')+' local_constraints='+ (row&&/^[0-9]+$/.test(row[3])?row[3]:'UNKNOWN'));
+ }
+ const h=sql(historyQuery).split('|');
+ const pg=h[0]==='17';
+ const auth=h[1]==='85'&&h[2]==='51324869565611e2ba24a66affb4fddd';
+ const storage=h[3]==='82'&&h[4]==='7e1744d0bddade92fb91ce75921b7d1c';
+ console.log('SM_L04 postgres_major='+ (pg?'MATCH':'DIFFERENT')+' auth_history='+ (auth?'MATCH':'DIFFERENT')+' storage_history='+ (storage?'MATCH':'DIFFERENT')+' local_auth_migrations='+ (/^[0-9]+$/.test(h[1])?h[1]:'UNKNOWN')+' local_storage_migrations='+ (/^[0-9]+$/.test(h[3])?h[3]:'UNKNOWN'));
+ console.log('SM_L04_MANAGED_CATALOG='+ (all&&pg&&auth&&storage?'SELECTED_FINGERPRINTS_MATCH':'DIFFERENCES_REQUIRE_REVIEW'));
+ // Identify whether the discrepancy is precisely the final hosted migration.
+ // Baselines omit only the named latest entry, without modifying either database.
+ const authPrefix=h[1]==='84'&&h[2]==='89b5e505220d565bc38e8092af7b6c0f';
+ const storagePrefix=h[3]==='81'&&h[4]==='28a0165b04725c753731efbce3efae11';
+ console.log('SM_L04_AUTH_HISTORY_MINUS_20261116120000='+ (authPrefix?'MATCH':'DIFFERENT'));
+ console.log('SM_L04_STORAGE_HISTORY_MINUS_81='+ (storagePrefix?'MATCH':'DIFFERENT'));
+ console.log('SM_L04_REAL_RECOVERY_PROVEN=FALSE');
+}
 async function main(){
+ step='managed catalog compatibility diagnostic';
+ compareManagedRecoveryCatalog();
  step='empty local fixture';
  assert.equal(sql("SELECT count(*) FROM auth.users"),'0');
  assert.equal(sql("SELECT count(*) FROM storage.objects"),'0');
