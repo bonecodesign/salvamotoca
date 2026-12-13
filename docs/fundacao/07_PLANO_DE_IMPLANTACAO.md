@@ -103,7 +103,7 @@ Não promover nenhum gate remoto por documentação, simulação ou ausência de
 
 ## Meta oficial de fechamento até o lançamento — decisão de 12/12/2026
 
-**Decisão do idealizador:** encerrado, por enquanto, o ciclo de melhorias locais. A meta de trabalho passa a ser cumprir as demandas remanescentes já levantadas até a autorização de lançamento do Salva Motoca!, sem ampliar o escopo, ressalvada a frente final de gestão por IA expressamente solicitada. Esta seção é o checklist mestre de fechamento, subordinado aos critérios técnicos da [matriz F7](../F7_PLANO_DE_GATES.md) e às decisões vigentes do produto. Substitui a ordem de trabalho anterior quando houver divergência de prioridade, preservando seu histórico.
+**Decisão do idealizador:** encerrado, por enquanto, o ciclo de melhorias locais. A meta de trabalho passa a ser cumprir as demandas remanescentes já levantadas até a autorização de lançamento do Salva Motoca!, sem ampliar o escopo obrigatório; a gestão por IA fica reservada como expansão opcional. Esta seção é o checklist mestre de fechamento, subordinado aos critérios técnicos da [matriz F7](../F7_PLANO_DE_GATES.md) e às decisões vigentes do produto. Substitui a ordem de trabalho anterior quando houver divergência de prioridade, preservando seu histórico.
 
 **Linha de base:** main após PR #211, em 12/12/2026; G0 aprovado no escopo estático, G1/G2 parciais, G3–G8 bloqueados. Nenhum PR aberto no levantamento inicial. Issues existentes: [#2 — Supabase](https://github.com/bonecodesign/salvamotoca/issues/2), [#3 — fundação/jurídico](https://github.com/bonecodesign/salvamotoca/issues/3), [#5 — reboque](https://github.com/bonecodesign/salvamotoca/issues/5), [#28 — áreas complementares](https://github.com/bonecodesign/salvamotoca/issues/28). Não criar issues duplicadas para os itens abaixo.
 
@@ -216,9 +216,9 @@ As 65 demandas originais são a unidade de acompanhamento, em dez áreas e seis 
 - [ ] SM-L64 — Avaliar indicadores, incidentes e resultados.
 - [ ] SM-L65 — Obter decisão final GO/NO-GO antes de ampliar a operação.
 
-### Frente adicional final — gestão do aplicativo por IA (SM-IA-01)
+### Expansão opcional — gestão do aplicativo por IA (SM-IA-01)
 
-Por decisão expressa do idealizador em 12/12/2026, retomar e desenvolver a gestão do Salva Motoca! por IA ao final. Preservar o checklist original de 65 demandas. A nova frente é acompanhada separadamente: meta final = 65/65 demandas originais + aceite SM-IA-01. Desenvolver no fechamento empresarial (B5/G7), após homologação dos fluxos fundamentais e antes da decisão de lançamento (B6/G8). Não iniciar um novo ciclo de melhorias locais agora.
+Por decisão do idealizador em 12/12/2026, esclarecida posteriormente, a gestão do Salva Motoca! por IA é um plus, uma expansão possível e opcional do projeto. A meta obrigatória de lançamento permanece 65/65 demandas originais e os respectivos gates e autorizações. SM-IA-01 não é requisito de G7/G8, não bloqueia o lançamento e não integra o denominador de 65. Preservar a proposta para avaliação ao final, ou após o lançamento, sem atrasar o produto principal. Desenvolver somente mediante decisão específica do idealizador.
 
 A concepção anterior recuperada é de empresa digital enxuta, com automação de tarefas repetitivas e supervisão humana em decisões sensíveis. Não foi localizada especificação detalhada anterior de agentes, fornecedor ou arquitetura. A seguinte proposta deve ser refinada e validada na etapa final:
 
@@ -228,7 +228,7 @@ A concepção anterior recuperada é de empresa digital enxuta, com automação 
 - Governança: automações determinísticas permanecem responsáveis pelas transições críticas; IA inicialmente assistiva, acesso mínimo por função, registros auditáveis, validação humana, contingência manual e possibilidade de desativação.
 - Desenvolvimento e homologação: aprovar escopo, permissões, critérios, privacidade e custos; testar em ambiente isolado com dados fictícios, cenários de falha e supervisão, sem efeitos operacionais indevidos. Nenhuma contratação, ativação comercial ou ampliação de autonomia sem autorização.
 
-**Aceite SM-IA-01:** escopo aprovado, gestão assistida desenvolvida e homologada em ambiente isolado, limites de atuação e supervisão comprovados, privacidade e custos avaliados e aprovação explícita de uso antes do lançamento. Status inicial: ADIADO PARA A FASE FINAL. Nenhuma implementação realizada nesta rodada.
+**Aceite SM-IA-01:** escopo aprovado, gestão assistida desenvolvida e homologada em ambiente isolado, limites de atuação e supervisão comprovados, privacidade e custos avaliados e aprovação explícita antes de eventual uso. Status: EXPANSÃO OPCIONAL — AVALIAÇÃO FUTURA, sem dependência de lançamento. Nenhuma implementação realizada nesta rodada.
 
 ### Roteiro e critérios de aceite dos seis blocos
 
@@ -303,14 +303,14 @@ Os itens B1–B6 abaixo detalham os requisitos e não são um segundo checklist 
 - B6.5 — Após autorização, executar piloto assistido, avaliar meta interna de ao menos 80% das solicitações com orçamento em até 15 minutos, segurança, incidentes e capacidade, documentar resultados e contingência.
 - B6.6 — Obter decisão explícita sobre lançamento/abertura comercial após avaliação do piloto, revisão dos riscos e critérios de aceite; publicação/ativação apenas dentro da autorização concedida.
 
-**Aceite final:** evidências suficientes de todos os gates aplicáveis, piloto avaliado, aceite SM-IA-01 e autorização final do responsável. M7 (melhorias e expansão após lançamento) não integra esta meta.
+**Aceite final:** evidências suficientes de todos os gates aplicáveis, piloto avaliado e autorização final do responsável. SM-IA-01 não condiciona o aceite. M7 (melhorias e expansão após lançamento) não integra esta meta.
 
 ### Regras de execução e acompanhamento
 
 1. Priorizar B1 → B2 → B3 → B4 → B5 → B6, respeitando dependências. Antecipar somente itens independentes necessários ao fechamento (por exemplo, revisão jurídica e preflight Stripe), sem contrariar a janela da issue #28.
-2. Não iniciar ciclos de melhorias locais, novas funcionalidades, novos manuais redundantes ou repetição de testes aprovados. Exceções: falha crítica/requisito já existente que impeça homologação, ou nova decisão expressa (incluindo SM-IA-01 na etapa final); registrar motivo e teste de regressão.
+2. Não iniciar ciclos de melhorias locais, novas funcionalidades, novos manuais redundantes ou repetição de testes aprovados. Exceções: falha crítica/requisito já existente que impeça homologação, ou nova decisão expressa; registrar motivo e teste de regressão.
 3. Cada item só é marcado concluído mediante evidência: data, ambiente, escopo, resultado, link PR/run/relatório e aprovação quando exigida. Status: PENDENTE, EM_EXECUÇÃO, BLOQUEADO, PARCIAL ou CONCLUÍDO. Não promover por documentação, tentativa ou ausência de erro. Atualizar este checklist mestre e referenciar as issues existentes, sem contar itens duplicados.
-4. Relatórios: número de demandas SM-L01–SM-L65 concluídas sobre 65 (contagem sem pesos; não mede esforço), progresso nas dez áreas e seis blocos e gates aprovados separadamente; acompanhar também SM-IA-01 fora do denominador de 65. Linha de base de gates: 1/9 aprovado no escopo G0, 2/9 parciais, 6/9 bloqueados; não chamar 11,1% de percentual de desenvolvimento.
+4. Relatórios: número de demandas SM-L01–SM-L65 concluídas sobre 65 (contagem sem pesos; não mede esforço), progresso nas dez áreas e seis blocos e gates aprovados separadamente; registrar SM-IA-01 separadamente como expansão opcional, sem efeito no progresso obrigatório. Linha de base de gates: 1/9 aprovado no escopo G0, 2/9 parciais, 6/9 bloqueados; não chamar 11,1% de percentual de desenvolvimento.
 5. Não contratar, gerar custos, instalar novos plugins, usar TinyFish tarifado, expor credenciais, criar outro Supabase, alterar ambiente hospedado sem autorização específica, publicar ou iniciar operação comercial. Agrupar intervenções humanas indispensáveis. Preservar dados, provas e autorizações existentes.
 6. **Ponto de retomada:** bloco 1, recuperação privada adequada às três contas/identidades; não repetir a auditoria #211 ou os testes #210 sem mudança material. Consultar F1/F4 e F7 antes da execução. Na ausência de acesso privado indispensável, registrar bloqueio e avançar apenas em demandas independentes autorizadas.
 
