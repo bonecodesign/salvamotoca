@@ -161,3 +161,8 @@ A promoção é limitada: a recuperação confirmada inclui `public`, `private` 
 | G8 | piloto documentado, nenhuma ativação | aceite final após gates críticos, limites SM-DEC-029 e cobertura demonstrada |
 
 Auditoria 06/12: ACTIVE_HEALTHY, zero Edge Functions listadas, pg_cron e pg_net ausentes, 13 triggers não internos habilitados nos quatro esquemas examinados, zero marcadores heurísticos de chamadas externas, zero tabelas públicas sem RLS. Limitações e próxima ação em [F1](F1_WORK_EXECUCAO.md); sandbox e falhas em [F4](F4_WORK_EXECUCAO.md). Nenhuma escrita hospedada. Seis flags de config.js continuam false. Não repetir provas aprovadas sem mudança material. Não acrescentar escopo, contratar serviços, divulgar ou operar comercialmente. RELEASE=NO_GO.
+
+
+## Diretriz de fechamento — 12/12/2026
+
+Por decisão do idealizador, o ciclo de melhorias locais fica suspenso por enquanto. A meta de execução até o lançamento passa a ser o [checklist mestre de seis blocos em FND-07](fundacao/07_PLANO_DE_IMPLANTACAO.md#meta-oficial-de-fechamento-até-o-lançamento--decisão-de-12122026). Os critérios técnicos G0–G8 permanecem inalterados. Reutilizar evidências até #211, não ampliar escopo nem repetir provas aprovadas sem mudança material; corrigir apenas impeditivos de requisitos existentes ou por nova decisão expressa. Ponto de retomada: recuperação privada G1 adequada às três contas Auth. RELEASE=NO_GO.
