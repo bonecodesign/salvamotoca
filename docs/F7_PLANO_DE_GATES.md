@@ -166,3 +166,6 @@ Auditoria 06/12: ACTIVE_HEALTHY, zero Edge Functions listadas, pg_cron e pg_net 
 ## Diretriz de fechamento — 12/12/2026
 
 Por decisão do idealizador, o ciclo de melhorias locais fica suspenso por enquanto. A meta de execução até o lançamento passa a ser o [checklist mestre de seis blocos em FND-07](fundacao/07_PLANO_DE_IMPLANTACAO.md#meta-oficial-de-fechamento-até-o-lançamento--decisão-de-12122026). Os critérios técnicos G0–G8 permanecem inalterados. Reutilizar evidências até #211, não ampliar escopo nem repetir provas aprovadas sem mudança material; corrigir apenas impeditivos de requisitos existentes ou por nova decisão expressa. Ponto de retomada: recuperação privada G1 adequada às três contas Auth. RELEASE=NO_GO.
+
+
+**Correção de acompanhamento (12/12/2026):** o checklist mestre FND-07 contém 65 demandas individuais (SM-L01–SM-L65), em dez áreas e seis blocos. Os 41 agrupamentos anteriores são somente critérios de execução, sem contagem. Por solicitação do idealizador, SM-IA-01 (gestão do aplicativo por IA) será desenvolvida na fase final B5/G7 e acompanhada separadamente antes do aceite final B6/G8; escopo e arquitetura ainda sujeitos à aprovação. Nenhum gate promovido, nenhuma implementação de IA nesta rodada. RELEASE=NO_GO.

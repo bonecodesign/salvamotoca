@@ -103,7 +103,7 @@ Não promover nenhum gate remoto por documentação, simulação ou ausência de
 
 ## Meta oficial de fechamento até o lançamento — decisão de 12/12/2026
 
-**Decisão do idealizador:** encerrado, por enquanto, o ciclo de melhorias locais. A meta de trabalho passa a ser cumprir as demandas remanescentes já levantadas até a autorização de lançamento do Salva Motoca!, sem ampliar o escopo. Esta seção é o checklist mestre de fechamento, subordinado aos critérios técnicos da [matriz F7](../F7_PLANO_DE_GATES.md) e às decisões vigentes do produto. Substitui a ordem de trabalho anterior quando houver divergência de prioridade, preservando seu histórico.
+**Decisão do idealizador:** encerrado, por enquanto, o ciclo de melhorias locais. A meta de trabalho passa a ser cumprir as demandas remanescentes já levantadas até a autorização de lançamento do Salva Motoca!, sem ampliar o escopo, ressalvada a frente final de gestão por IA expressamente solicitada. Esta seção é o checklist mestre de fechamento, subordinado aos critérios técnicos da [matriz F7](../F7_PLANO_DE_GATES.md) e às decisões vigentes do produto. Substitui a ordem de trabalho anterior quando houver divergência de prioridade, preservando seu histórico.
 
 **Linha de base:** main após PR #211, em 12/12/2026; G0 aprovado no escopo estático, G1/G2 parciais, G3–G8 bloqueados. Nenhum PR aberto no levantamento inicial. Issues existentes: [#2 — Supabase](https://github.com/bonecodesign/salvamotoca/issues/2), [#3 — fundação/jurídico](https://github.com/bonecodesign/salvamotoca/issues/3), [#5 — reboque](https://github.com/bonecodesign/salvamotoca/issues/5), [#28 — áreas complementares](https://github.com/bonecodesign/salvamotoca/issues/28). Não criar issues duplicadas para os itens abaixo.
 
@@ -117,83 +117,200 @@ Não promover nenhum gate remoto por documentação, simulação ou ausência de
 - Backup: recuperação lógica #11 ([evidência](../G1_EVIDENCIA_RECUPERACAO_RUN_11_2026-11-28.md)), cópia cifrada no Dropbox #197; recuperação Auth/Storage sintética #200/#202; comparação estrutural 9/9 #207; dependências Auth #209; proteção de destino #210 ([CI](https://github.com/bonecodesign/salvamotoca/actions/runs/47725670451)); inventário de 37 tabelas gerenciadas #211 (32 vazias no retrato de 07/12). Não equivale à cobertura integral hospedada.
 - Jurídico: quatro minutas existentes (termos, privacidade, adesão de prestadores, cancelamento/mediação), ainda não vigentes.
 
+### Checklist oficial de 65 demandas — correção de 12/12/2026
+
+As 65 demandas originais são a unidade de acompanhamento, em dez áreas e seis blocos de execução. Os 41 agrupamentos do PR #212 permanecem abaixo somente como roteiro e critérios de aceite, sem contagem adicional. As 12 áreas complementares da issue #28 permanecem no bloco 5. Progresso inicial: 0/65 concluídas integralmente; preservar todas as evidências parciais anteriores.
+
+#### Backup e recuperação (B1/G1)
+
+- [ ] SM-L01 — Confirmar individualmente a origem das três contas temporárias.
+- [ ] SM-L02 — Comprovar recuperação privada adequada ao Auth hospedado.
+- [ ] SM-L03 — Preservar configuração e políticas do Storage.
+- [ ] SM-L04 — Verificar compatibilidade do ambiente de recuperação.
+- [ ] SM-L05 — Confirmar custódia independente e cobertura do backup atualizado.
+
+#### Supabase e segurança (B2/G2)
+
+- [ ] SM-L06 — Conferir hooks e integrações privadas do Supabase.
+- [ ] SM-L07 — Homologar autenticação das contas A/B/C.
+- [ ] SM-L08 — Testar upload, download, isolamento e expiração das fotos.
+- [ ] SM-L09 — Validar as seis funções privilegiadas (RPCs).
+- [ ] SM-L10 — Revisar permissões, RLS e proteção dos dados pessoais.
+- [ ] SM-L11 — Comprovar revogação de sessões e limpeza dos testes.
+
+#### Solicitações, orçamentos e reboque (B2/G3)
+
+- [ ] SM-L12 — Preparar e homologar as migrations reais restantes.
+- [ ] SM-L13 — Validar disponibilidade e elegibilidade dos prestadores.
+- [ ] SM-L14 — Validar busca progressiva de 5, 15 e 60 km.
+- [ ] SM-L15 — Homologar capacidade e equipamento de reboque.
+- [ ] SM-L16 — Testar concorrência, aceite, recusa e expiração de orçamentos.
+- [ ] SM-L17 — Homologar entrega de notificações e controle de ausências.
+- [ ] SM-L18 — Validar segurança de origem e destino.
+
+#### Sistema financeiro e Stripe (B3/G4)
+
+- [ ] SM-L19 — Criar ou localizar o sandbox exclusivo do Salva Motoca!.
+- [ ] SM-L20 — Validar identidade e configuração brasileira do sandbox.
+- [ ] SM-L21 — Homologar Pix e cartão.
+- [ ] SM-L22 — Implementar e validar a integração financeira real no servidor.
+- [ ] SM-L23 — Homologar Stripe Connect, divisão financeira e repasses.
+- [ ] SM-L24 — Validar comissões e tarifa de processamento.
+- [ ] SM-L25 — Homologar webhooks oficiais e prevenção de duplicidade.
+- [ ] SM-L26 — Comprovar conciliação financeira e contábil.
+- [ ] SM-L27 — Testar cancelamentos e estornos integrais e parciais.
+- [ ] SM-L28 — Homologar chargebacks e disputas financeiras.
+- [ ] SM-L29 — Validar liberação financeira condicionada à conclusão bilateral.
+
+#### Chat, GPS e acompanhamento (B4/G5)
+
+- [ ] SM-L30 — Validar abertura do chat somente após pagamento confirmado.
+- [ ] SM-L31 — Homologar mensagens, fotos e privacidade do endereço.
+- [ ] SM-L32 — Testar localização consentida e rastreamento.
+- [ ] SM-L33 — Homologar chegada e encerramento do rastreamento.
+- [ ] SM-L34 — Testar notificações e recuperação após perda de conexão.
+
+#### Conclusão, reputação e mediação (B4/G6)
+
+- [ ] SM-L35 — Homologar comprovação do serviço realizado.
+- [ ] SM-L36 — Validar confirmação bilateral e janela de cinco minutos.
+- [ ] SM-L37 — Testar divergências, cancelamentos e suporte humano.
+- [ ] SM-L38 — Homologar avaliações bilaterais e moderação.
+- [ ] SM-L39 — Comprovar bloqueio de repasse em caso de disputa.
+
+#### Android e desempenho (B4/G2–G6)
+
+- [ ] SM-L40 — Testar o aplicativo em aparelho Android físico.
+- [ ] SM-L41 — Validar câmera, galeria, permissões e GPS.
+- [ ] SM-L42 — Testar som, vibração e notificações.
+- [ ] SM-L43 — Validar acessibilidade, teclado e usabilidade.
+- [ ] SM-L44 — Testar conexão móvel, interrupções e retomada.
+- [ ] SM-L45 — Comprovar capacidade e estabilidade no ambiente hospedado.
+
+#### Jurídico, fiscal e governança (B5/G7)
+
+- [ ] SM-L46 — Aprovar formalmente o Caderno Fundador.
+- [ ] SM-L47 — Definir titularidade, operador, razão social e CNPJ.
+- [ ] SM-L48 — Revisar e aprovar os quatro documentos jurídicos.
+- [ ] SM-L49 — Validar enquadramento tributário e responsabilidades.
+- [ ] SM-L50 — Validar LGPD, retenção, consentimento e direitos dos usuários.
+- [ ] SM-L51 — Definir responsabilidades administrativas e técnicas.
+- [ ] SM-L52 — Estabelecer canal oficial de atendimento e plantão crítico.
+- [ ] SM-L53 — Homologar administração, auditoria e resposta a incidentes.
+
+#### Design e marketing (B5/G7)
+
+- [ ] SM-L54 — Finalizar a versão vetorial fiel à marca escolhida.
+- [ ] SM-L55 — Validar logotipo, ícones, aplicações e identidade no app.
+- [ ] SM-L56 — Verificar disponibilidade e riscos de registro da marca.
+- [ ] SM-L57 — Revisar materiais e campanhas conforme a operação efetiva.
+- [ ] SM-L58 — Aprovar calendário, canais e orçamento de divulgação.
+
+#### Piloto e lançamento (B6/G8)
+
+- [ ] SM-L59 — Confirmar região e limites do piloto.
+- [ ] SM-L60 — Selecionar e homologar prestadores participantes.
+- [ ] SM-L61 — Selecionar motociclistas convidados.
+- [ ] SM-L62 — Reconfirmar segurança, backup e capacidade.
+- [ ] SM-L63 — Executar piloto monitorado após autorização.
+- [ ] SM-L64 — Avaliar indicadores, incidentes e resultados.
+- [ ] SM-L65 — Obter decisão final GO/NO-GO antes de ampliar a operação.
+
+### Frente adicional final — gestão do aplicativo por IA (SM-IA-01)
+
+Por decisão expressa do idealizador em 12/12/2026, retomar e desenvolver a gestão do Salva Motoca! por IA ao final. Preservar o checklist original de 65 demandas. A nova frente é acompanhada separadamente: meta final = 65/65 demandas originais + aceite SM-IA-01. Desenvolver no fechamento empresarial (B5/G7), após homologação dos fluxos fundamentais e antes da decisão de lançamento (B6/G8). Não iniciar um novo ciclo de melhorias locais agora.
+
+A concepção anterior recuperada é de empresa digital enxuta, com automação de tarefas repetitivas e supervisão humana em decisões sensíveis. Não foi localizada especificação detalhada anterior de agentes, fornecedor ou arquitetura. A seguinte proposta deve ser refinada e validada na etapa final:
+
+- Gestão operacional: monitorar filas, disponibilidade, prazos, notificações e incidentes; emitir alertas e recomendações.
+- Administração e atendimento: triagem de solicitações, resumos, sugestões de respostas, encaminhamento ao responsável e acompanhamento de pendências.
+- Financeiro, qualidade e dados: identificar divergências, riscos e indicadores; preparar relatórios verificáveis. Sem aprovação autônoma de pagamentos, estornos, repasses, disputas ou sanções.
+- Governança: automações determinísticas permanecem responsáveis pelas transições críticas; IA inicialmente assistiva, acesso mínimo por função, registros auditáveis, validação humana, contingência manual e possibilidade de desativação.
+- Desenvolvimento e homologação: aprovar escopo, permissões, critérios, privacidade e custos; testar em ambiente isolado com dados fictícios, cenários de falha e supervisão, sem efeitos operacionais indevidos. Nenhuma contratação, ativação comercial ou ampliação de autonomia sem autorização.
+
+**Aceite SM-IA-01:** escopo aprovado, gestão assistida desenvolvida e homologada em ambiente isolado, limites de atuação e supervisão comprovados, privacidade e custos avaliados e aprovação explícita de uso antes do lançamento. Status inicial: ADIADO PARA A FASE FINAL. Nenhuma implementação realizada nesta rodada.
+
+### Roteiro e critérios de aceite dos seis blocos
+
+Os itens B1–B6 abaixo detalham os requisitos e não são um segundo checklist contabilizado.
+
 ### Bloco 1 — Recuperação integral adequada ao escopo atual (G1)
 
-- [ ] B1.1 — Conferir privadamente origem e autorização das três contas Auth temporárias, dependências e inventário imediatamente antes de qualquer operação.
-- [ ] B1.2 — Comprovar backup privado e recuperação das contas/identidades hospedadas em destino descartável compatível, ou tratamento alternativo expressamente autorizado com escopo de recuperação demonstrado; não excluir contas para contornar o guard.
-- [ ] B1.3 — Preservar configuração, políticas e metadados necessários de Storage; conferir bytes/objetos existentes e cobertura dos serviços gerenciados.
-- [ ] B1.4 — Validar compatibilidade, integridade, restauração, custódia independente e cópia durável atual; comprovar acesso privado seguro e, quando necessário, autorização renovável do cofre existente.
-- [ ] B1.5 — Registrar evidência e limitações, obter aceite G1 para a escrita de teste proposta.
+- B1.1 — Conferir privadamente origem e autorização das três contas Auth temporárias, dependências e inventário imediatamente antes de qualquer operação.
+- B1.2 — Comprovar backup privado e recuperação das contas/identidades hospedadas em destino descartável compatível, ou tratamento alternativo expressamente autorizado com escopo de recuperação demonstrado; não excluir contas para contornar o guard.
+- B1.3 — Preservar configuração, políticas e metadados necessários de Storage; conferir bytes/objetos existentes e cobertura dos serviços gerenciados.
+- B1.4 — Validar compatibilidade, integridade, restauração, custódia independente e cópia durável atual; comprovar acesso privado seguro e, quando necessário, autorização renovável do cofre existente.
+- B1.5 — Registrar evidência e limitações, obter aceite G1 para a escrita de teste proposta.
 
 **Aceite:** recuperação adequada ao escopo vigente comprovada, sem expor dados ou segredos; G1 não é promovido por contagens, pelo backup histórico ou pela fixture. **Dependência:** ambiente privado autorizado (Work ou equivalente), custódia do operador, GitHub/Supabase/Dropbox existentes.
 
 ### Bloco 2 — Supabase, segurança e jornadas de solicitação (G2/G3; issues #2 e #5)
 
-- [ ] B2.1 — Conferir hooks Auth, integrações e automações privadas; impedir efeitos externos reais. G1 e autorização específica antes de escrever.
-- [ ] B2.2 — Homologar sessões A/C com contas fictícias legítimas, foto mínima, upload/download, acesso cruzado negado, URL assinada e expiração, revogação, limpeza e inventário; depois B/pedidos apenas com autorização específica.
-- [ ] B2.3 — Validar as seis RPCs privilegiadas, RLS, permissões, isolamento de perfis/pedidos e proteção de endereço; revisar os quatro casos RLS sem policy sem abrir acesso indevido.
-- [ ] B2.4 — Preparar/revisar migrations reais restantes confrontadas com o catálogo atual, idempotência, concorrência, rollback e gates server-side desligados; não implantar SQL mock.
-- [ ] B2.5 — Validar elegibilidade, presença online/heartbeat, perda de conexão, busca 5/15/60 km, capacidade/equipamento de reboque, origem/destino, compatibilidade e troca de prestador.
-- [ ] B2.6 — Homologar envio, aceite/recusa, validade de 15 min dos orçamentos, convite de 5 min após abertura autenticada, ausência apenas com prova de abertura e revisão humana de 10 ausências em 30 dias.
-- [ ] B2.7 — Comprovar isolamento, revogação de acesso, recuperação de pedidos incertos e ausência de duplicação/despacho real; evidências G2/G3.
+- B2.1 — Conferir hooks Auth, integrações e automações privadas; impedir efeitos externos reais. G1 e autorização específica antes de escrever.
+- B2.2 — Homologar sessões A/C com contas fictícias legítimas, foto mínima, upload/download, acesso cruzado negado, URL assinada e expiração, revogação, limpeza e inventário; depois B/pedidos apenas com autorização específica.
+- B2.3 — Validar as seis RPCs privilegiadas, RLS, permissões, isolamento de perfis/pedidos e proteção de endereço; revisar os quatro casos RLS sem policy sem abrir acesso indevido.
+- B2.4 — Preparar/revisar migrations reais restantes confrontadas com o catálogo atual, idempotência, concorrência, rollback e gates server-side desligados; não implantar SQL mock.
+- B2.5 — Validar elegibilidade, presença online/heartbeat, perda de conexão, busca 5/15/60 km, capacidade/equipamento de reboque, origem/destino, compatibilidade e troca de prestador.
+- B2.6 — Homologar envio, aceite/recusa, validade de 15 min dos orçamentos, convite de 5 min após abertura autenticada, ausência apenas com prova de abertura e revisão humana de 10 ausências em 30 dias.
+- B2.7 — Comprovar isolamento, revogação de acesso, recuperação de pedidos incertos e ausência de duplicação/despacho real; evidências G2/G3.
 
 **Aceite:** jornadas hospedadas seguras comprovadas com fixtures autorizadas e limpeza; nenhum risco crítico aberto. Usar roteiro [F1](../F1_WORK_EXECUCAO.md), preservar regras vigentes e reaproveitar testes.
 
 ### Bloco 3 — Homologação financeira (G4)
 
-- [ ] B3.1 — Localizar ou criar, somente se ausente e sem custo, sandbox Stripe exclusivo permanente Salva Motoca!, Brasil, test mode, sem copiar live nem usar contextos compartilhados; preflight privado somente leitura.
-- [ ] B3.2 — Validar viabilidade PSP/Connect, Pix/cartão, responsabilidades contratuais, tarifa, repasse e retenção compatível; Stripe não é escrow. Revisão jurídica/fiscal em paralelo ao bloco 5.
-- [ ] B3.3 — Implementar backend financeiro real com migrations revisadas, orçamento imutável, idempotência, recibos, ledger, inbox de webhook e estados validados exclusivamente no servidor.
-- [ ] B3.4 — Homologar Pix/cartão em teste, taxas 10% + 10% sobre serviço com materiais inclusos, deslocamento fora da base e processamento separado a cargo do cliente quando juridicamente viável.
-- [ ] B3.5 — Homologar Connect/divisão financeira, webhooks oficiais (assinatura, replay, fora de ordem, concorrência), conciliação e prevenção de duplicidade.
-- [ ] B3.6 — Homologar cancelamentos, estornos integrais/parciais, chargebacks, reversões, disputas e bloqueio de repasse sem pagamento confirmado, confirmação bilateral e ausência de disputa.
-- [ ] B3.7 — Comprovar conciliação independente e condições de repasse com testes sintéticos autorizados; aprovação técnica/financeira e evidências G4.
+- B3.1 — Localizar ou criar, somente se ausente e sem custo, sandbox Stripe exclusivo permanente Salva Motoca!, Brasil, test mode, sem copiar live nem usar contextos compartilhados; preflight privado somente leitura.
+- B3.2 — Validar viabilidade PSP/Connect, Pix/cartão, responsabilidades contratuais, tarifa, repasse e retenção compatível; Stripe não é escrow. Revisão jurídica/fiscal em paralelo ao bloco 5.
+- B3.3 — Implementar backend financeiro real com migrations revisadas, orçamento imutável, idempotência, recibos, ledger, inbox de webhook e estados validados exclusivamente no servidor.
+- B3.4 — Homologar Pix/cartão em teste, taxas 10% + 10% sobre serviço com materiais inclusos, deslocamento fora da base e processamento separado a cargo do cliente quando juridicamente viável.
+- B3.5 — Homologar Connect/divisão financeira, webhooks oficiais (assinatura, replay, fora de ordem, concorrência), conciliação e prevenção de duplicidade.
+- B3.6 — Homologar cancelamentos, estornos integrais/parciais, chargebacks, reversões, disputas e bloqueio de repasse sem pagamento confirmado, confirmação bilateral e ausência de disputa.
+- B3.7 — Comprovar conciliação independente e condições de repasse com testes sintéticos autorizados; aprovação técnica/financeira e evidências G4.
 
 **Aceite:** integração PSP e backend homologados em ambiente de teste identificado, com validação profissional quando aplicável. #203 não homologou pagamentos: não repetir sandbox anônimo. Seguir [F4](../F4_WORK_EXECUCAO.md); nenhuma operação live.
 
 ### Bloco 4 — Homologação completa do aplicativo (G5/G6, Android e capacidade)
 
-- [ ] B4.1 — Confirmar chat, mensagens/fotos, endereço exato e autorização somente após pagamento validado pelo servidor, com privacidade, RLS e encerramento seguro.
-- [ ] B4.2 — Validar GPS consentido, deslocamento, registro/aviso de chegada, interrupção do rastreamento na chegada/cancelamento/conclusão.
-- [ ] B4.3 — Validar comprovação de serviço, confirmação bilateral e janela de 5 min para o motociclista confirmar ou contestar após o resumo do serviço, silêncio sem aceite automático, contestação/mediação, avaliação bilateral e moderação; nenhuma liberação financeira indevida.
-- [ ] B4.4 — Testar Android físico: câmera, galeria, foto/EXIF, teclado, GPS, permissões, acessibilidade, som/vibração e notificações (entrega, abertura e resposta).
-- [ ] B4.5 — Testar rede móvel, cache público restrito, perda/retorno da conexão, sessão, retomada e contingência; capacidade hospedada, concorrência e reserva de prestadores conforme F7.
-- [ ] B4.6 — Validar E2E integrado, auditoria administrativa e suporte em cenário fictício, registrar evidência por caso, corrigir apenas falhas impeditivas e obter aceite G5/G6.
+- B4.1 — Confirmar chat, mensagens/fotos, endereço exato e autorização somente após pagamento validado pelo servidor, com privacidade, RLS e encerramento seguro.
+- B4.2 — Validar GPS consentido, deslocamento, registro/aviso de chegada, interrupção do rastreamento na chegada/cancelamento/conclusão.
+- B4.3 — Validar comprovação de serviço, confirmação bilateral e janela de 5 min para o motociclista confirmar ou contestar após o resumo do serviço, silêncio sem aceite automático, contestação/mediação, avaliação bilateral e moderação; nenhuma liberação financeira indevida.
+- B4.4 — Testar Android físico: câmera, galeria, foto/EXIF, teclado, GPS, permissões, acessibilidade, som/vibração e notificações (entrega, abertura e resposta).
+- B4.5 — Testar rede móvel, cache público restrito, perda/retorno da conexão, sessão, retomada e contingência; capacidade hospedada, concorrência e reserva de prestadores conforme F7.
+- B4.6 — Validar E2E integrado, auditoria administrativa e suporte em cenário fictício, registrar evidência por caso, corrigir apenas falhas impeditivas e obter aceite G5/G6.
 
 **Aceite:** testes E2E e físicos comprovados, sem riscos críticos; emulação não substitui aparelho físico. Depende de G1–G4 para os fluxos respectivos; testes independentes autorizados podem avançar em paralelo.
 
 ### Bloco 5 — Finalização empresarial, design e operação (G7; issues #3 e #28)
 
-- [ ] B5.1 — Aprovar Caderno Fundador, identidade, titular/operador, razão social, CNPJ, contatos oficiais, responsabilidades técnicas/administrativas e propriedade intelectual.
-- [ ] B5.2 — Revisar e aprovar as quatro minutas, consumo, contratos, responsabilidades do prestador, enquadramento fiscal/trabalhista, tributação, pagamento/estorno e LGPD (inventário, bases legais, retenção, direitos, fornecedores/transferências e segurança).
-- [ ] B5.3 — Comercial/parcerias e qualidade: validar critérios, consentimento, credenciamento, contratos, documentos, capacidade e área de atendimento dos participantes; não confundir prospecção com homologação.
-- [ ] B5.4 — Operações/logística e CX: consolidar manual, suporte, protocolos, reclamações/mediação, horário comercial e plantão crítico, contingência, responsabilidades e resposta a incidentes; demonstrar canal e escala.
-- [ ] B5.5 — Tecnologia, dados e inteligência: consolidar arquitetura, E2E, observabilidade, backup/recuperação, capacidade/cotas, indicadores de qualidade, CAC, margem e incidentes com definições/fontes verificáveis; não inventar métricas realizadas.
-- [ ] B5.6 — Reputação/antifraude: moderação, contestação, prevenção de abuso e medidas proporcionais; pesquisa/usabilidade: validar compreensão dos dois públicos; comunidade/educação: consolidar materiais e relacionamento pertinentes ao piloto.
-- [ ] B5.7 — Governança/expansão: matriz de aprovação, responsáveis, controle de mudanças, indicadores e condições de expansão; expansão efetiva fora do escopo pré-lançamento.
-- [ ] B5.8 — Finalizar vetor fiel à marca escolhida, versões, ícones, aplicações e acessibilidade visual; verificar disponibilidade/risco de marca (INPI) e obter aprovação de identidade.
-- [ ] B5.9 — Revisar manual e calendário de marketing recuperados, direitos de imagem/autoria, dados, mensagens, canais e orçamento; aprovar materiais antes de divulgação, sem gasto/publicação automática.
-- [ ] B5.10 — Obter aceite formal de governança e especialistas aplicáveis; revisar o backlog #28 na janela originalmente acordada (após evolução M3–M5, antes de M6), sem duplicar documentação.
+- B5.1 — Aprovar Caderno Fundador, identidade, titular/operador, razão social, CNPJ, contatos oficiais, responsabilidades técnicas/administrativas e propriedade intelectual.
+- B5.2 — Revisar e aprovar as quatro minutas, consumo, contratos, responsabilidades do prestador, enquadramento fiscal/trabalhista, tributação, pagamento/estorno e LGPD (inventário, bases legais, retenção, direitos, fornecedores/transferências e segurança).
+- B5.3 — Comercial/parcerias e qualidade: validar critérios, consentimento, credenciamento, contratos, documentos, capacidade e área de atendimento dos participantes; não confundir prospecção com homologação.
+- B5.4 — Operações/logística e CX: consolidar manual, suporte, protocolos, reclamações/mediação, horário comercial e plantão crítico, contingência, responsabilidades e resposta a incidentes; demonstrar canal e escala.
+- B5.5 — Tecnologia, dados e inteligência: consolidar arquitetura, E2E, observabilidade, backup/recuperação, capacidade/cotas, indicadores de qualidade, CAC, margem e incidentes com definições/fontes verificáveis; não inventar métricas realizadas.
+- B5.6 — Reputação/antifraude: moderação, contestação, prevenção de abuso e medidas proporcionais; pesquisa/usabilidade: validar compreensão dos dois públicos; comunidade/educação: consolidar materiais e relacionamento pertinentes ao piloto.
+- B5.7 — Governança/expansão: matriz de aprovação, responsáveis, controle de mudanças, indicadores e condições de expansão; expansão efetiva fora do escopo pré-lançamento.
+- B5.8 — Finalizar vetor fiel à marca escolhida, versões, ícones, aplicações e acessibilidade visual; verificar disponibilidade/risco de marca (INPI) e obter aprovação de identidade.
+- B5.9 — Revisar manual e calendário de marketing recuperados, direitos de imagem/autoria, dados, mensagens, canais e orçamento; aprovar materiais antes de divulgação, sem gasto/publicação automática.
+- B5.10 — Obter aceite formal de governança e especialistas aplicáveis; revisar o backlog #28 na janela originalmente acordada (após evolução M3–M5, antes de M6), sem duplicar documentação.
 
 **Aceite:** documentação aprovada, operação e suporte capazes de funcionar, conformidade revisada por responsáveis competentes; zero lacunas críticas. Não presumir contratação, CNPJ, registro de marca ou autorização de campanha. As 12 frentes complementares ficam contempladas nos itens acima e preservadas na issue #28.
 
 ### Bloco 6 — Piloto assistido e decisão de lançamento (G8)
 
-- [ ] B6.1 — Reconfirmar G0–G7 e escopo atual de segurança/backup/capacidade; validar ambiente de lançamento, participantes e plano reversível, sem criar outro Supabase automaticamente.
-- [ ] B6.2 — Confirmar microárea e limites históricos do piloto BH (SM-DEC-029), respeitando a praça planejada BH/Contagem/Betim (SM-DEC-048); não ampliar automaticamente.
-- [ ] B6.3 — Homologar e selecionar até 15 prestadores e 50 motociclistas convidados, com suporte/plantão, monitoramento e limite de até 30 solicitações de teste.
-- [ ] B6.4 — Obter GO/NO-GO explícito do idealizador para iniciar o piloto; nenhuma ativação de flags, publicação ou cobrança antes de autorização correspondente.
-- [ ] B6.5 — Após autorização, executar piloto assistido, avaliar meta interna de ao menos 80% das solicitações com orçamento em até 15 minutos, segurança, incidentes e capacidade, documentar resultados e contingência.
-- [ ] B6.6 — Obter decisão explícita sobre lançamento/abertura comercial após avaliação do piloto, revisão dos riscos e critérios de aceite; publicação/ativação apenas dentro da autorização concedida.
+- B6.1 — Reconfirmar G0–G7 e escopo atual de segurança/backup/capacidade; validar ambiente de lançamento, participantes e plano reversível, sem criar outro Supabase automaticamente.
+- B6.2 — Confirmar microárea e limites históricos do piloto BH (SM-DEC-029), respeitando a praça planejada BH/Contagem/Betim (SM-DEC-048); não ampliar automaticamente.
+- B6.3 — Homologar e selecionar até 15 prestadores e 50 motociclistas convidados, com suporte/plantão, monitoramento e limite de até 30 solicitações de teste.
+- B6.4 — Obter GO/NO-GO explícito do idealizador para iniciar o piloto; nenhuma ativação de flags, publicação ou cobrança antes de autorização correspondente.
+- B6.5 — Após autorização, executar piloto assistido, avaliar meta interna de ao menos 80% das solicitações com orçamento em até 15 minutos, segurança, incidentes e capacidade, documentar resultados e contingência.
+- B6.6 — Obter decisão explícita sobre lançamento/abertura comercial após avaliação do piloto, revisão dos riscos e critérios de aceite; publicação/ativação apenas dentro da autorização concedida.
 
-**Aceite final:** evidências suficientes de todos os gates aplicáveis, piloto avaliado e autorização final do responsável. M7 (melhorias e expansão após lançamento) não integra esta meta.
+**Aceite final:** evidências suficientes de todos os gates aplicáveis, piloto avaliado, aceite SM-IA-01 e autorização final do responsável. M7 (melhorias e expansão após lançamento) não integra esta meta.
 
 ### Regras de execução e acompanhamento
 
 1. Priorizar B1 → B2 → B3 → B4 → B5 → B6, respeitando dependências. Antecipar somente itens independentes necessários ao fechamento (por exemplo, revisão jurídica e preflight Stripe), sem contrariar a janela da issue #28.
-2. Não iniciar ciclos de melhorias locais, novas funcionalidades, novos manuais redundantes ou repetição de testes aprovados. Exceções: falha crítica/requisito já existente que impeça homologação, ou nova decisão expressa; registrar motivo e teste de regressão.
+2. Não iniciar ciclos de melhorias locais, novas funcionalidades, novos manuais redundantes ou repetição de testes aprovados. Exceções: falha crítica/requisito já existente que impeça homologação, ou nova decisão expressa (incluindo SM-IA-01 na etapa final); registrar motivo e teste de regressão.
 3. Cada item só é marcado concluído mediante evidência: data, ambiente, escopo, resultado, link PR/run/relatório e aprovação quando exigida. Status: PENDENTE, EM_EXECUÇÃO, BLOQUEADO, PARCIAL ou CONCLUÍDO. Não promover por documentação, tentativa ou ausência de erro. Atualizar este checklist mestre e referenciar as issues existentes, sem contar itens duplicados.
-4. Relatórios: número de itens concluídos sobre o total deste checklist (contagem sem pesos; não mede esforço), progresso por bloco e gates aprovados separadamente. Linha de base de gates: 1/9 aprovado no escopo G0, 2/9 parciais, 6/9 bloqueados; não chamar 11,1% de percentual de desenvolvimento.
+4. Relatórios: número de demandas SM-L01–SM-L65 concluídas sobre 65 (contagem sem pesos; não mede esforço), progresso nas dez áreas e seis blocos e gates aprovados separadamente; acompanhar também SM-IA-01 fora do denominador de 65. Linha de base de gates: 1/9 aprovado no escopo G0, 2/9 parciais, 6/9 bloqueados; não chamar 11,1% de percentual de desenvolvimento.
 5. Não contratar, gerar custos, instalar novos plugins, usar TinyFish tarifado, expor credenciais, criar outro Supabase, alterar ambiente hospedado sem autorização específica, publicar ou iniciar operação comercial. Agrupar intervenções humanas indispensáveis. Preservar dados, provas e autorizações existentes.
 6. **Ponto de retomada:** bloco 1, recuperação privada adequada às três contas/identidades; não repetir a auditoria #211 ou os testes #210 sem mudança material. Consultar F1/F4 e F7 antes da execução. Na ausência de acesso privado indispensável, registrar bloqueio e avançar apenas em demandas independentes autorizadas.
 
