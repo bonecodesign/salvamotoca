@@ -126,6 +126,7 @@ function compareManagedRecoveryCatalog(){
  console.log('SM_L04_AUTH_HISTORY_MINUS_20261116120000='+ (authPrefix?'MATCH':'DIFFERENT'));
  console.log('SM_L04_STORAGE_HISTORY_MINUS_81='+ (storagePrefix?'MATCH':'DIFFERENT'));
  console.log('SM_L04_REAL_RECOVERY_PROVEN=FALSE');
+ if(process.env.F1_REQUIRE_MANAGED_CATALOG_MATCH==='yes')assert.ok(all&&pg&&auth&&storage,'Selected managed catalog/history compatibility not proven');
 }
 async function main(){
  step='managed catalog compatibility diagnostic';
