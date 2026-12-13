@@ -155,7 +155,7 @@ Não promover nenhum gate remoto por documentação, simulação ou ausência de
 
 - [ ] B4.1 — Confirmar chat, mensagens/fotos, endereço exato e autorização somente após pagamento validado pelo servidor, com privacidade, RLS e encerramento seguro.
 - [ ] B4.2 — Validar GPS consentido, deslocamento, registro/aviso de chegada, interrupção do rastreamento na chegada/cancelamento/conclusão.
-- [ ] B4.3 — Validar comprovação de serviço, confirmação bilateral em 5 min, silêncio sem aceite automático, contestação/mediação, avaliação bilateral e moderação; nenhuma liberação financeira indevida.
+- [ ] B4.3 — Validar comprovação de serviço, confirmação bilateral e janela de 5 min para o motociclista confirmar ou contestar após o resumo do serviço, silêncio sem aceite automático, contestação/mediação, avaliação bilateral e moderação; nenhuma liberação financeira indevida.
 - [ ] B4.4 — Testar Android físico: câmera, galeria, foto/EXIF, teclado, GPS, permissões, acessibilidade, som/vibração e notificações (entrega, abertura e resposta).
 - [ ] B4.5 — Testar rede móvel, cache público restrito, perda/retorno da conexão, sessão, retomada e contingência; capacidade hospedada, concorrência e reserva de prestadores conforme F7.
 - [ ] B4.6 — Validar E2E integrado, auditoria administrativa e suporte em cenário fictício, registrar evidência por caso, corrigir apenas falhas impeditivas e obter aceite G5/G6.
