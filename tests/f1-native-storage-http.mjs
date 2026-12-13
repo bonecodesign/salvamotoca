@@ -111,13 +111,13 @@ function compareManagedRecoveryCatalog(){
   const columnsMatch=!!row && row[1]===String(cols) && row[2]===colHash;
   const constraintsMatch=!!row && row[3]===String(cons) && row[4]===conHash;
   all=all&&columnsMatch&&constraintsMatch;
-  console.log('SM_L04 '+name+' columns='+ (columnsMatch?'MATCH':'DIFFERENT')+' constraints='+ (constraintsMatch?'MATCH':'DIFFERENT')+' local_columns='+ (row&&/^\\d+$/.test(row[1])?row[1]:'UNKNOWN')+' local_constraints='+ (row&&/^\\d+$/.test(row[3])?row[3]:'UNKNOWN'));
+  console.log('SM_L04 '+name+' columns='+ (columnsMatch?'MATCH':'DIFFERENT')+' constraints='+ (constraintsMatch?'MATCH':'DIFFERENT')+' local_columns='+ (row&&/^[0-9]+$/.test(row[1])?row[1]:'UNKNOWN')+' local_constraints='+ (row&&/^[0-9]+$/.test(row[3])?row[3]:'UNKNOWN'));
  }
  const h=sql(historyQuery).split('|');
  const pg=h[0]==='17';
  const auth=h[1]==='85'&&h[2]==='51324869565611e2ba24a66affb4fddd';
  const storage=h[3]==='82'&&h[4]==='7e1744d0bddade92fb91ce75921b7d1c';
- console.log('SM_L04 postgres_major='+ (pg?'MATCH':'DIFFERENT')+' auth_history='+ (auth?'MATCH':'DIFFERENT')+' storage_history='+ (storage?'MATCH':'DIFFERENT')+' local_auth_migrations='+ (/^\\d+$/.test(h[1])?h[1]:'UNKNOWN')+' local_storage_migrations='+ (/^\\d+$/.test(h[3])?h[3]:'UNKNOWN'));
+ console.log('SM_L04 postgres_major='+ (pg?'MATCH':'DIFFERENT')+' auth_history='+ (auth?'MATCH':'DIFFERENT')+' storage_history='+ (storage?'MATCH':'DIFFERENT')+' local_auth_migrations='+ (/^[0-9]+$/.test(h[1])?h[1]:'UNKNOWN')+' local_storage_migrations='+ (/^[0-9]+$/.test(h[3])?h[3]:'UNKNOWN'));
  console.log('SM_L04_MANAGED_CATALOG='+ (all&&pg&&auth&&storage?'SELECTED_FINGERPRINTS_MATCH':'DIFFERENCES_REQUIRE_REVIEW'));
  console.log('SM_L04_REAL_RECOVERY_PROVEN=FALSE');
 }
