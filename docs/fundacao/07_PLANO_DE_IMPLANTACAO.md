@@ -203,7 +203,7 @@ As 65 demandas originais são a unidade de acompanhamento, em dez áreas e seis 
 - [ ] SM-L54 — Finalizar a versão vetorial fiel à marca escolhida.
 - [ ] SM-L55 — Validar logotipo, ícones, aplicações e identidade no app.
 - [ ] SM-L56 — Verificar disponibilidade e riscos de registro da marca.
-- [ ] SM-L57 — Revisar materiais e campanhas conforme a operação efetiva.
+- [ ] SM-L57 — Revisar materiais e campanhas conforme a operação efetiva. **Parcial (13/12/2026):** revisão factual de FND-09, SM-MKT-01 e SM-MKT-02; apresentação institucional corrigida (comissão, modalidades, praça, estágio). [FND-09 v0.2](09_APRESENTACAO_INSTITUCIONAL.md). Peças finais, identidade, direitos, cobertura real e aprovação editorial continuam pendentes na janela B5.9; nenhuma publicação.
 - [ ] SM-L58 — Aprovar calendário, canais e orçamento de divulgação.
 
 #### Piloto e lançamento (B6/G8)
