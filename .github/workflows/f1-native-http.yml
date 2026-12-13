@@ -62,7 +62,15 @@ jobs:
               if section in sections and re.match(r'^\s*enabled\s*=',line):
                   lines[i]='enabled = false'
           s='\n'.join(lines)+'\n'
-          assert tomllib.loads(s)['db']['major_version']==17
+          # SM-L04: versions with the two verified upstream migrations.
+          # This config exists only in the ephemeral fixture directory.
+          cfg=tomllib.loads(s)
+          assert cfg['db']['major_version']==17
+          assert not cfg.get('local',{}).get('services'), 'Unexpected preexisting service pins'
+          s += '\n[local.services]\ndefault = { version = "bundled" }\n\n[local.services.auth]\nversion = "v2.199.0-r0"\n\n[local.services.storage]\nversion = "v1.97.2-r0"\n'
+          services=tomllib.loads(s)['local']['services']
+          assert services['auth']['version']=='v2.199.0-r0'
+          assert services['storage']['version']=='v1.97.2-r0'
           p.write_text(s)
           PY
           trap 'supabase stack stop > "$RUNNER_TEMP/f1-stop.log" 2>&1 || true; rm -f "$RUNNER_TEMP/f1-native-info.json"' EXIT
@@ -73,5 +81,5 @@ jobs:
           if ! command -v psql >/dev/null; then
             sudo apt-get install -y postgresql-client >/dev/null
           fi
-          node "$root/tests/f1-native-storage-http.mjs" "$RUNNER_TEMP/f1-native-info.json" "$root"
+          F1_REQUIRE_MANAGED_CATALOG_MATCH=yes node "$root/tests/f1-native-storage-http.mjs" "$RUNNER_TEMP/f1-native-info.json" "$root"
           echo 'F1_LOCAL_ONLY=PASS'
