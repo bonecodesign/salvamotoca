@@ -119,11 +119,11 @@ Não promover nenhum gate remoto por documentação, simulação ou ausência de
 
 ### Checklist oficial de 65 demandas — correção de 12/12/2026
 
-As 65 demandas originais são a unidade de acompanhamento, em dez áreas e seis blocos de execução. Os 41 agrupamentos do PR #212 permanecem abaixo somente como roteiro e critérios de aceite, sem contagem adicional. As 12 áreas complementares da issue #28 permanecem no bloco 5. Progresso inicial: 0/65 concluídas integralmente; preservar todas as evidências parciais anteriores.
+As 65 demandas originais são a unidade de acompanhamento, em dez áreas e seis blocos de execução. Os 41 agrupamentos do PR #212 permanecem abaixo somente como roteiro e critérios de aceite, sem contagem adicional. As 12 áreas complementares da issue #28 permanecem no bloco 5. Linha de base inicial: 0/65. Atualização de 12/12/2026: 1/65 (SM-L01); preservar todas as evidências parciais anteriores.
 
 #### Backup e recuperação (B1/G1)
 
-- [ ] SM-L01 — Confirmar individualmente a origem das três contas temporárias.
+- [x] SM-L01 — Confirmar individualmente a origem das três contas temporárias. **Concluído em 12/12/2026**, no escopo de classificação da origem de teste; [evidência individual anonimizada](../G1_EVIDENCIA_RECUPERACAO_RUN_11_2026-11-28.md#sm-l01--reconciliação-individual-de-origem-de-teste-12122026-brt). Atribuição A/B/C e acesso legítimo ainda pendentes; não autoriza exclusão.
 - [ ] SM-L02 — Comprovar recuperação privada adequada ao Auth hospedado.
 - [ ] SM-L03 — Preservar configuração e políticas do Storage.
 - [ ] SM-L04 — Verificar compatibilidade do ambiente de recuperação.
@@ -312,6 +312,6 @@ Os itens B1–B6 abaixo detalham os requisitos e não são um segundo checklist 
 3. Cada item só é marcado concluído mediante evidência: data, ambiente, escopo, resultado, link PR/run/relatório e aprovação quando exigida. Status: PENDENTE, EM_EXECUÇÃO, BLOQUEADO, PARCIAL ou CONCLUÍDO. Não promover por documentação, tentativa ou ausência de erro. Atualizar este checklist mestre e referenciar as issues existentes, sem contar itens duplicados.
 4. Relatórios: número de demandas SM-L01–SM-L65 concluídas sobre 65 (contagem sem pesos; não mede esforço), progresso nas dez áreas e seis blocos e gates aprovados separadamente; registrar SM-IA-01 separadamente como expansão opcional, sem efeito no progresso obrigatório. Linha de base de gates: 1/9 aprovado no escopo G0, 2/9 parciais, 6/9 bloqueados; não chamar 11,1% de percentual de desenvolvimento.
 5. Não contratar, gerar custos, instalar novos plugins, usar TinyFish tarifado, expor credenciais, criar outro Supabase, alterar ambiente hospedado sem autorização específica, publicar ou iniciar operação comercial. Agrupar intervenções humanas indispensáveis. Preservar dados, provas e autorizações existentes.
-6. **Ponto de retomada:** bloco 1, recuperação privada adequada às três contas/identidades; não repetir a auditoria #211 ou os testes #210 sem mudança material. Consultar F1/F4 e F7 antes da execução. Na ausência de acesso privado indispensável, registrar bloqueio e avançar apenas em demandas independentes autorizadas.
+6. **Ponto de retomada:** SM-L02–05, bloco 1, recuperação privada adequada às três contas/identidades; não repetir a auditoria #211 ou os testes #210 sem mudança material. Consultar F1/F4 e F7 antes da execução. Na ausência de acesso privado indispensável, registrar bloqueio e avançar apenas em demandas independentes autorizadas.
 
 **RELEASE=NO_GO.** Aprovar esta meta é aprovar o plano de fechamento, não liberar o piloto nem a produção. Nenhuma data de lançamento foi estabelecida.
