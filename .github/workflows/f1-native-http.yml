@@ -62,15 +62,16 @@ jobs:
               if section in sections and re.match(r'^\s*enabled\s*=',line):
                   lines[i]='enabled = false'
           s='\n'.join(lines)+'\n'
-          # SM-L04: versions with the two verified upstream migrations.
+          # SM-L02/L05: revalidate after hosted Storage migrations 82/83.
+          # PR #219 remains historical proof for the old pin.
           # This config exists only in the ephemeral fixture directory.
           cfg=tomllib.loads(s)
           assert cfg['db']['major_version']==17
           assert not cfg.get('local',{}).get('services'), 'Unexpected preexisting service pins'
-          s += '\n[local.services]\ndefault = { version = "bundled" }\n\n[local.services.auth]\nversion = "v2.199.0-r0"\n\n[local.services.storage]\nversion = "v1.97.2-r0"\n'
+          s += '\n[local.services]\ndefault = { version = "bundled" }\n\n[local.services.auth]\nversion = "v2.199.0-r0"\n\n[local.services.storage]\nversion = "v1.112.39-r0"\n'
           services=tomllib.loads(s)['local']['services']
           assert services['auth']['version']=='v2.199.0-r0'
-          assert services['storage']['version']=='v1.97.2-r0'
+          assert services['storage']['version']=='v1.112.39-r0'
           p.write_text(s)
           PY
           trap 'supabase stack stop > "$RUNNER_TEMP/f1-stop.log" 2>&1 || true; rm -f "$RUNNER_TEMP/f1-native-info.json"' EXIT
