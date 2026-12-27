@@ -116,7 +116,10 @@ function compareManagedRecoveryCatalog(){
  const h=sql(historyQuery).split('|');
  const pg=h[0]==='17';
  const auth=h[1]==='85'&&h[2]==='51324869565611e2ba24a66affb4fddd';
- const storage=h[3]==='82'&&h[4]==='7e1744d0bddade92fb91ce75921b7d1c';
+ // PR #219 proved the historical 82-migration runtime. This candidate must match
+ const storageHistorical=h[3]==='82'&&h[4]==='7e1744d0bddade92fb91ce75921b7d1c';
+ const storage=h[3]==='84'&&h[4]==='4c374196c8ba2df8d3ff35e96103b137';
+ console.log('SM_L04_STORAGE_HISTORY_13DEC='+ (storageHistorical?'HISTORICAL_MATCH':'NOT_HISTORICAL'));
  console.log('SM_L04 postgres_major='+ (pg?'MATCH':'DIFFERENT')+' auth_history='+ (auth?'MATCH':'DIFFERENT')+' storage_history='+ (storage?'MATCH':'DIFFERENT')+' local_auth_migrations='+ (/^[0-9]+$/.test(h[1])?h[1]:'UNKNOWN')+' local_storage_migrations='+ (/^[0-9]+$/.test(h[3])?h[3]:'UNKNOWN'));
  console.log('SM_L04_MANAGED_CATALOG='+ (all&&pg&&auth&&storage?'SELECTED_FINGERPRINTS_MATCH':'DIFFERENCES_REQUIRE_REVIEW'));
  // Identify whether the discrepancy is precisely the final hosted migration.
@@ -125,6 +128,11 @@ function compareManagedRecoveryCatalog(){
  const storagePrefix=h[3]==='81'&&h[4]==='28a0165b04725c753731efbce3efae11';
  console.log('SM_L04_AUTH_HISTORY_MINUS_20261116120000='+ (authPrefix?'MATCH':'DIFFERENT'));
  console.log('SM_L04_STORAGE_HISTORY_MINUS_81='+ (storagePrefix?'MATCH':'DIFFERENT'));
+ // The 82/83 delta changes path helpers and RLS, not user records. Check purely synthetic input.
+ const helperCheck=sql("SELECT (storage.foldername('a/b/c.jpg')=ARRAY['a','b']::text[] AND storage.filename('a/b/c.jpg')='c.jpg' AND storage.extension('a/b/c.jpg')='jpg' AND storage.foldername('c.jpg')=ARRAY[]::text[] AND storage.filename('c.jpg')='c.jpg' AND storage.extension('a/b/arquivo.tar.gz')='gz')::text;")==='true';
+ const rlsCheck=sql("SELECT (count(*)>0 AND bool_and(c.relrowsecurity))::text FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='storage' AND c.relkind='r';")==='true';
+ console.log('SM_G1_STORAGE_82_HELPERS='+ (helperCheck?'PASS':'FAIL')+' SM_G1_STORAGE_83_RLS='+ (rlsCheck?'PASS':'FAIL'));
+ if(process.env.F1_REQUIRE_MANAGED_CATALOG_MATCH==='yes') assert.ok(helperCheck&&rlsCheck,'Storage 82/83 selected behavior not proven');
  console.log('SM_L04_REAL_RECOVERY_PROVEN=FALSE');
  if(process.env.F1_REQUIRE_MANAGED_CATALOG_MATCH==='yes')assert.ok(all&&pg&&auth&&storage,'Selected managed catalog/history compatibility not proven');
 }
