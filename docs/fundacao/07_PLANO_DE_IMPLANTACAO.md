@@ -148,13 +148,13 @@ As 65 demandas originais são a unidade de acompanhamento, em dez áreas e seis 
 - [ ] SM-L17 — Homologar entrega de notificações e controle de ausências.
 - [ ] SM-L18 — Validar segurança de origem e destino.
 
-#### Sistema financeiro e Stripe (B3/G4)
+#### Sistema financeiro e PagBank (B3/G4)
 
 - [ ] SM-L19 — Criar ou localizar o sandbox exclusivo do Salva Motoca!.
 - [ ] SM-L20 — Validar identidade e configuração brasileira do sandbox.
 - [ ] SM-L21 — Homologar Pix e cartão.
 - [ ] SM-L22 — Implementar e validar a integração financeira real no servidor.
-- [ ] SM-L23 — Homologar Stripe Connect, divisão financeira e repasses.
+- [ ] SM-L23 — Homologar PagBank Connect, divisão financeira, custódia e repasses.
 - [ ] SM-L24 — Validar comissões e tarifa de processamento.
 - [ ] SM-L25 — Homologar webhooks oficiais e prevenção de duplicidade.
 - [ ] SM-L26 — Comprovar conciliação financeira e contábil.
@@ -315,3 +315,9 @@ Os itens B1–B6 abaixo detalham os requisitos e não são um segundo checklist 
 6. **Ponto de retomada:** SM-L02 e SM-L05, bloco 1, recuperação privada adequada às três contas/identidades; não repetir a auditoria #211 ou os testes #210 sem mudança material. Consultar F1/F4 e F7 antes da execução. Na ausência de acesso privado indispensável, registrar bloqueio e avançar apenas em demandas independentes autorizadas.
 
 **RELEASE=NO_GO.** Aprovar esta meta é aprovar o plano de fechamento, não liberar o piloto nem a produção. Nenhuma data de lançamento foi estabelecida.
+
+## Atualização vigente — 30/12/2026
+
+Prevalece a [decisão aprovada do fundador](https://github.com/bonecodesign/salvamotoca/issues/2#issuecomment-8235949162) sobre referências históricas ao Stripe, inclusive B3.1 e regras de priorização. G4/SM-L19–29 passam a utilizar PagBank Connect + split + custódia, em sandbox exclusivo, isolado de outros projetos. Pix/cartão, estornos, chargeback, conciliação e liberação bilateral devem ser comprovados antes da integração definitiva. Custo zero até lançamento. Limite operacional proposto de 330 dias e margem de 35 dias dependem de validação técnica e jurídica; não autorizam repasse em disputa. Nenhum requisito é dispensado.
+
+SM-L02 e SM-L05 ficam temporariamente em espera por decisão do fundador; avançar nas demandas independentes de segurança, PagBank e governança. G1 continua obrigatório antes de escrita hospedada. Consulta somente leitura de Edge Functions em 30/12 retornou lista vazia; SM-L06 parcial, hooks e integrações privadas ainda pendentes. Progresso 3/65 (4,62%). RELEASE=NO_GO.
