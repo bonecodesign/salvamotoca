@@ -132,3 +132,11 @@ Uma alteração deve receber: ID, enunciado anterior, enunciado novo, razão, da
 ## Itens que NÃO estão decididos
 
 Não presumir: valor ou modalidade da tarifa sem PSP homologado, tempo de chegada garantido, atendimento 24 horas, cobertura de todo município, vínculo trabalhista ou ausência de vínculo, exclusão contratual ampla de responsabilidade, retenção indefinida de dados, habilitação de pagamentos ou autorização automática de candidatos prospectados.
+
+
+## Decisão financeira vigente — 30/12/2026
+
+- **Fornecedor escolhido:** PagBank, Connect + split + custódia, sujeito à homologação integral gratuita e validação comercial, técnica e jurídica antes de integração definitiva. Substitui Stripe como prioridade; demais fornecedores em espera. [Aprovação registrada](https://github.com/bonecodesign/salvamotoca/issues/2#issuecomment-8235949162).
+- Preservar SM-DEC-045 e atualizações de 20/11: comissão 10% + 10% somente sobre serviço com materiais; deslocamento fora da base; processamento separado a cargo do cliente. Nenhuma cobrança autorizada.
+- Proposta operacional de 330 dias e margem de 35 dias condicionada à validação técnica e jurídica; não reduzir direitos legais nem liberar valores em disputa.
+- Sandbox exclusivo, sem compartilhar contexto financeiro de outros projetos. Backup temporariamente em espera, sem dispensar G1 antes de escrita hospedada. Decisões mais recentes documentadas e aprovadas prevalecem, preservado o histórico. RELEASE=NO_GO.
