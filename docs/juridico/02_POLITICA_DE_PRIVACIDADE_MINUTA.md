@@ -1,6 +1,6 @@
 # JUR-02 — Política de Privacidade — MINUTA NÃO VIGENTE
 
-**Salva Motoca! | Versão preliminar 0.2 | Data: 25/11/2026**
+**Salva Motoca! | Versão preliminar 0.3 | Data: 31/12/2026**
 
 **Não utilizar como aviso final de tratamento antes de inventário de dados, testes e revisão jurídica.**
 
@@ -34,7 +34,7 @@ Não se presume necessidade de tratar dados de crianças e adolescentes para o M
 
 **Atendimentos:** descrição e foto necessária do problema, marca/modelo/ano da motocicleta, identificadores de solicitação, propostas, aceites, recusas, status e histórico de encaminhamentos. Resumo de execução e eventual foto do resultado devem conter somente dados necessários. A conversão local de foto com remoção de metadados foi testada; a proteção em dispositivo físico e no ambiente hospedado ainda precisa ser comprovada.
 
-**Pagamentos futuros:** identificadores, situação da transação e informações mínimas de conciliação. Dados completos de cartão não deverão ser armazenados pela plataforma.
+**Pagamentos futuros:** identificadores, situação da transação e informações mínimas de conciliação. Dados completos de cartão não deverão ser armazenados pela plataforma. PagBank é o fornecedor escolhido para homologação; categorias efetivamente compartilhadas, responsabilidades, retenção e transferências devem ser verificadas antes da operação.
 
 **Suporte e segurança:** protocolos de contato, reclamações, registros de auditoria e sinais técnicos estritamente necessários para prevenir fraude e garantir disponibilidade.
 
