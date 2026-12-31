@@ -1,6 +1,6 @@
 # JUR-04 — Política de Cancelamentos, Reembolsos e Mediação — MINUTA NÃO VIGENTE
 
-**Salva Motoca! | Versão 0.2 | Revisão jurídica, consumerista e financeira obrigatória**
+**Salva Motoca! | Versão 0.3 | Revisão jurídica, consumerista e financeira obrigatória**
 
 ## Objetivo
 
@@ -56,6 +56,8 @@ Definir uma estrutura transparente de tratamento de cancelamentos, não comparec
 ## 4. Política financeira a deliberar
 
 A política interna SM-DEC-035 orienta a minuta, mas não está vigente. A futura regra deverá informar: etapa exata de confirmação do pagamento, prazo de captura, reserva/retensão, estorno integral ou parcial, custos de processamento, taxa de deslocamento devidamente previamente informada, responsabilidades por falhas de serviço, prazos do provedor e procedimentos de contestação.
+
+PagBank é o fornecedor escolhido, condicionado à homologação integral. A proposta de limite operacional de 330 dias e margem de 35 dias depende de validação técnica e jurídica; não limita direitos legais, chargebacks ou autoriza repasse automático em disputa. Validar tratamento de disputas ainda abertas antes do limite de custódia.
 
 Não presumir que "não reembolsável" seja juridicamente válido; analisar as situações concretas sob o CDC e a legislação de contratos digitais.
 
