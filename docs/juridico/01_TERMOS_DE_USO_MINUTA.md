@@ -1,6 +1,6 @@
 # JUR-01 — Termos de Uso — MINUTA NÃO VIGENTE
 
-**Salva Motoca! | Versão preliminar 0.2 | Data: 25/11/2026**  
+**Salva Motoca! | Versão preliminar 0.3 | Data: 31/12/2026**  
 **ATENÇÃO:** texto de trabalho. Não publicar como contrato, exigir aceite de usuários ou iniciar operações comerciais sem análise jurídica, adequação ao funcionamento real, preenchimento das lacunas e aprovação formal.
 
 **Operador/empresa responsável:** [RAZÃO SOCIAL A DEFINIR]  
@@ -46,7 +46,7 @@ Essa contagem não é bloqueio permanente. Encerrado o pedido e criado outro, o 
 
 Aceitar o orçamento no ambiente de desenvolvimento somente registra a intenção do usuário e move o pedido ao estado "aguardando pagamento". A contratação financeira real só ocorrerá após habilitação do provedor e publicação de condições completas.
 
-**Regra comercial interna SM-DEC-045/046, ainda não vigente perante usuários:** taxa do solicitante de 10% sobre SERVIÇO, comissão do prestador de 10% sobre a mesma base; deslocamento excluído da base. Processamento pago separadamente pelo cliente, somente quando apurado e informado de maneira verificável. Chat interno somente após confirmação de pagamento pelo sistema. A conclusão exige resumo e confirmação bilateral; o cliente tem janela prevista de 5 minutos para confirmar ou contestar, sem presumir aceite pelo silêncio. A liberação financeira depende de PSP homologado e condições verificadas, sem afirmar custódia ou garantia de valores. A etapa jurídica de contratação e os direitos de cancelamento, estorno, reparação e contestação continuam sujeitos a revisão.
+**Regra comercial interna SM-DEC-045/046, ainda não vigente perante usuários:** taxa do solicitante de 10% sobre SERVIÇO, comissão do prestador de 10% sobre a mesma base; deslocamento excluído da base. Processamento pago separadamente pelo cliente, somente quando apurado e informado de maneira verificável. Chat interno somente após confirmação de pagamento pelo sistema. A conclusão exige resumo e confirmação bilateral; o cliente tem janela prevista de 5 minutos para confirmar ou contestar, sem presumir aceite pelo silêncio. O PagBank foi escolhido internamente para homologação de Connect, split e custódia; a liberação financeira depende de homologação integral, confirmação bilateral e ausência de disputa, sem afirmar custódia ou garantia de valores. A etapa jurídica de contratação e os direitos de cancelamento, estorno, reparação e contestação continuam sujeitos a revisão.
 
 ## 7. Deveres de utilização
 
