@@ -321,3 +321,20 @@ Os itens B1–B6 abaixo detalham os requisitos e não são um segundo checklist 
 Prevalece a [decisão aprovada do fundador](https://github.com/bonecodesign/salvamotoca/issues/2#issuecomment-8235949162) sobre referências históricas ao Stripe, inclusive B3.1 e regras de priorização. G4/SM-L19–29 passam a utilizar PagBank Connect + split + custódia, em sandbox exclusivo, isolado de outros projetos. Pix/cartão, estornos, chargeback, conciliação e liberação bilateral devem ser comprovados antes da integração definitiva. Custo zero até lançamento. Limite operacional proposto de 330 dias e margem de 35 dias dependem de validação técnica e jurídica; não autorizam repasse em disputa. Nenhum requisito é dispensado.
 
 SM-L02 e SM-L05 ficam temporariamente em espera por decisão do fundador; avançar nas demandas independentes de segurança, PagBank e governança. G1 continua obrigatório antes de escrita hospedada. Consulta somente leitura de Edge Functions em 30/12 retornou lista vazia; SM-L06 parcial, hooks e integrações privadas ainda pendentes. Progresso 3/65 (4,62%). RELEASE=NO_GO.
+
+
+## Preparação G8 — critérios de verificação propostos em 01/01/2027
+
+Preservar SM-DEC-029/048 e B6.1–6.6. Não selecionar pessoas reais nem ativar operação nesta revisão.
+
+| Demanda | Evidência exigida antes do aceite |
+| --- | --- |
+| SM-L59 | Microárea BH confirmada pelo fundador; limites 15 prestadores, 50 motociclistas e 30 solicitações preservados |
+| SM-L60 | Cadastro privado, verificação de capacidade, cobertura e aprovação individual auditável |
+| SM-L61 | Convite consentido, elegibilidade e ciência das restrições do piloto |
+| SM-L62 | G0–G7 aplicáveis aprovados, recuperação privada, segurança, capacidade, PagBank homologado e plantão comprovado |
+| SM-L63 | Autorização explícita, registro de cada solicitação e plano de interrupção |
+| SM-L64 | Numerador de solicitações válidas com orçamento em até 15 min e denominador de solicitações válidas, meta interna >=80%; registrar exclusões justificadas, incidentes, cancelamentos e falhas |
+| SM-L65 | Decisão explícita do fundador após avaliação das evidências, sem expansão automática |
+
+Interromper piloto diante de risco crítico não controlado, perda de integridade financeira ou exposição de dados; preservar evidências e encaminhar revisão humana. Critérios propostos não comprovam execução nem alteram limites aprovados. Nenhum participante contatado. RELEASE=NO_GO.
