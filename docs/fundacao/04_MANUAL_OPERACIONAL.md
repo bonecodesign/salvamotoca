@@ -98,3 +98,16 @@ Online por faixa horária, chamados abertos, tempo até proposta, recusa 1/2 e 2
 - [ ] Política de cancelamento e reembolso aprovada.
 - [ ] Documentos públicos jurídicos revisados e publicados.
 - [ ] Comunicação comercial não promete resgate imediato.
+
+## 11. Critérios de aceite SM-L52/L53 — proposta de revisão 01/01/2027
+
+| Ocorrência | Ação inicial | Evidência mínima |
+| --- | --- | --- |
+| Risco físico | Priorizar segurança, orientar emergência oficial, suspender fluxo quando necessário e escalar ao plantão | Protocolo, horário, responsável e decisão |
+| Disputa financeira | Impedir liberação automática, preservar evidência e encaminhar revisão humana | Identificador de transação, estado, decisão e conciliação |
+| Incidente de dados | Conter acesso, preservar logs mínimos, avaliar impacto e obrigações de comunicação | Registro restrito, avaliação, medidas e responsável |
+| Indisponibilidade | Interromper novos fluxos inseguros, preservar pedidos existentes e comunicar estado real | Registro de falha, recuperação e verificação |
+
+Trilha administrativa proposta: identificador do caso, ator autenticado, papel, data/hora, ação, motivo, estado anterior/posterior e referência de evidência; acesso restrito, sem credenciais ou dados pessoais desnecessários em logs públicos. Revisões de privilégios, teste de acesso indevido e simulação de incidente são critérios de aceite, não resultados executados.
+
+Suporte digital 24h; referência humana seg–sex 9–18; fundador no plantão crítico conforme SM-DEC-051–053. Antes do piloto comprovar canal, escala, contingência e simulação de escalonamento. Sem cobertura crítica comprovada, RELEASE=NO_GO. Não presumir SLA, substituto designado ou atendimento real. SM-L52/L53 permanecem parciais.

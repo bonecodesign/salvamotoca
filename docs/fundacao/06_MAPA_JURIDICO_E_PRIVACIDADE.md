@@ -74,3 +74,9 @@ A qualificação da plataforma como intermediadora tecnológica não elimina aut
 - ANPD — guias e materiais: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes
 
 **Revisão jurídica humana obrigatória** antes de publicar Termos, Política, Contrato de Prestador ou aceitar operações com valores reais.
+
+## Critérios de aceite SM-L50/L51 — proposta de revisão 01/01/2027
+
+PagBank escolhido internamente, sem contrato ou homologação comprovados. Para cada categoria do inventário, registrar finalidade, hipótese legal validada, origem, destinatários, perfil autorizado, retenção, eliminação e evidência de teste. Incluir fotos da moto, GPS durante deslocamento, avaliações e metadados financeiros; não armazenar cartão completo. Testar acesso cruzado negado, endereço antes do pagamento negado, revogação e expiração de acesso. Não repetir evidências anteriores sem mudança material.
+
+Matriz de responsabilidade a validar: prestador responde pela execução material conforme lei e contrato; plataforma responde por seus próprios fluxos de intermediação, segurança, informação e suporte, sem exclusão genérica de responsabilidade legal; PSP executa processamento conforme contrato homologado. Fundador é responsável operacional inicial por incidentes críticos, sem presumir designação formal como encarregado LGPD. Identificar controlador, canal de titulares, responsáveis e substitutos antes do piloto. Aceite exige revisão jurídica e evidências técnicas; SM-L50/L51 permanecem parciais.

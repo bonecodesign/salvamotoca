@@ -1,6 +1,6 @@
 # JUR-03 — Instrumento de Adesão do Prestador — MINUTA NÃO VIGENTE
 
-**Salva Motoca! | Versão preliminar 0.2 | 25/11/2026**
+**Salva Motoca! | Versão preliminar 0.3 | 31/12/2026**
 
 **ATENÇÃO:** este texto é um roteiro contratual, não uma proposta de contrato pronta para assinatura. Depende de revisão jurídica (inclusive trabalhista, consumerista e tributária), validação do modelo operacional e identificação das partes.
 
@@ -43,11 +43,11 @@ Ao encerrar e criar novo pedido, a contagem recomeça em zero. Essa regra não e
 
 O prestador deverá informar capacidades reais, agir com segurança, utilizar materiais adequados e observar requisitos legais e profissionais aplicáveis. Não deverá afirmar atendimento realizado sem execução ou tentar cobrar valores não informados/aceitos.
 
-Parâmetros internos aprovados: convite com janela de 5 minutos; dez ausências em 30 dias encaminhadas à revisão administrativa, sem sanção automática; falhas de entrega da notificação não contam como ausência. Orçamento previsto por 5 minutos; alterações exigem novo aceite. O prestador informa deslocamento e chegada, encerra rastreamento na chegada e apresenta resumo antes de solicitar confirmação. Sem confirmação das duas partes, não há liberação automática. Critérios de execução, cancelamento, qualidade e sanções dependem de verificação e revisão jurídica.
+Parâmetros internos aprovados: convite com janela de 5 minutos; dez ausências em 30 dias encaminhadas à revisão administrativa, sem sanção automática; falhas de entrega da notificação não contam como ausência. Orçamento válido por 15 minutos conforme checklist oficial FND-07/B2.6 e PR #208; alterações exigem novo aceite. O prestador informa deslocamento e chegada, encerra rastreamento na chegada e apresenta resumo antes de solicitar confirmação. Sem confirmação das duas partes, não há liberação automática. Critérios de execução, cancelamento, qualidade e sanções dependem de verificação e revisão jurídica.
 
 ## 7. Pagamento, comissão e repasse — A DEFINIR
 
-As decisões comerciais internas **SM-DEC-045/046**, de 16/11/2026, substituem a regra anterior de 15%. Para reparo delivery e reboque, prevê-se taxa de **10% da base de SERVIÇO (materiais inclusos) paga pelo solicitante** e **10% da mesma base deduzida do repasse ao prestador**. Deslocamento excluído da base; processamento pago separadamente pelo cliente quando comprovado pelo PSP e informado previamente. Estas regras não constituem obrigação contratual vigente. Natureza e base tributária, recibos, mecanismo de split, prazo de repasse, cancelamentos, estornos e chargebacks exigem anexo revisado, validação do provedor e aprovação formal. Não há promessa de custódia ou repasse antes da homologação.
+As decisões comerciais internas **SM-DEC-045/046**, de 16/11/2026, substituem a regra anterior de 15%. Para reparo delivery e reboque, prevê-se taxa de **10% da base de SERVIÇO (materiais inclusos) paga pelo solicitante** e **10% da mesma base deduzida do repasse ao prestador**. Deslocamento excluído da base; processamento pago separadamente pelo cliente quando comprovado pelo PSP e informado previamente. Estas regras não constituem obrigação contratual vigente. Natureza e base tributária, recibos, mecanismo de split, prazo de repasse, cancelamentos, estornos e chargebacks exigem anexo revisado, validação do provedor e aprovação formal. PagBank foi escolhido para homologação de Connect, split e custódia. Não há promessa de custódia ou repasse antes da homologação.
 
 Nenhuma taxa é devida por mera consulta ao mapa ou visita direta à oficina. O sistema de testes não recebe valores e não gera direito a recebimentos reais.
 

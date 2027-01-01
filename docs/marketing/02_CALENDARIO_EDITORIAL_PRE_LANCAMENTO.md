@@ -89,3 +89,8 @@ Dimensões são formatos de projeto, não garantia de especificações permanent
 **Go/no-go editorial:** pausa imediata se as peças gerarem pedidos reais de socorro, promessas interpretadas como atendimento ativo, exposição de contatos/endereços ou demanda acima da capacidade de resposta.
 
 **Fonte de verdade:** SM-MKT-01; registros de decisões e produto oficiais do GitHub; [Design System recuperado](../design-system/README.md), ainda em revisão. Origem PR #21, commit `2610fca693bc3d0c5711718e6da64d250d999e83`. Sem publicação autorizada.
+
+
+## Revisão de prontidão — 01/01/2027
+
+Inventário conferido: 12 pautas, quatro semanas, dois posts e um vídeo por semana. Manter custo zero e nenhuma publicação. PagBank escolhido para homologação, não anunciar pagamento protegido como disponível. A arte raster selecionada ainda não consta da recuperação #205; SVG experimental não substitui a marca final. SM-L54–56 pendentes; SM-L57 parcial; SM-L58 calendário existente, aprovação de canais, orçamento e datas pendente. Não criar campanha duplicada. RELEASE=NO_GO.
